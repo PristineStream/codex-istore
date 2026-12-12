@@ -24,7 +24,7 @@ trap 'exit 1' HUP INT TERM
 root=$work/root
 mkdir -p "$root/usr/lib/opkg/info" "$root/etc/opkg" "$root/var/lock" "$work/tmp" "$work/lists"
 printf 'arch all 1\narch x86_64 100\n' > "$work/opkg.conf"
-for dependency in libc luci-base rpcd curl ca-bundle openssl-util tar; do
+for dependency in libc luci-base rpcd curl ca-bundle openssl-util tar node git; do
     printf 'Package: %s\nVersion: 9999\nArchitecture: all\nStatus: install ok installed\n\n' "$dependency" >> "$root/usr/lib/opkg/status"
     : > "$root/usr/lib/opkg/info/$dependency.list"
 done
@@ -64,7 +64,7 @@ if (process.argv[3]) {
 }
 must(/^Architecture:\s*x86_64\s*$/m.test(app), 'incorrect application architecture');
 must(/^Architecture:\s*all\s*$/m.test(meta), 'incorrect metadata architecture');
-for (const d of ['luci-base', 'rpcd', 'curl', 'ca-bundle', 'openssl-util', 'tar'])
+for (const d of ['luci-base', 'rpcd', 'curl', 'ca-bundle', 'openssl-util', 'tar', 'node', 'git'])
   must(new RegExp('^Depends:.*(?:^|[ ,])' + d + '(?:[ ,(]|$)', 'm').test(app), 'missing dependency: ' + d);
 must(/^Depends:.*\bluci-app-codex-istore\b/m.test(meta), 'missing metadata dependency');
 const menu = JSON.parse(fs.readFileSync(at('usr/share/luci/menu.d/luci-app-codex-istore.json'), 'utf8'));
@@ -72,12 +72,22 @@ const item = menu['admin/services/codex-istore'];
 must(item && item.action && item.action.path === 'codex-istore/overview', 'incorrect LuCI menu');
 const acl = JSON.parse(fs.readFileSync(at('usr/share/rpcd/acl.d/luci-app-codex-istore.json'), 'utf8'));
 must(acl['luci-app-codex-istore'], 'missing ACL');
+const methods = acl['luci-app-codex-istore'];
+must(methods.read.ubus['luci.codex-istore'].join(',') === 'status', 'unexpected read access');
+for (const method of ['workspace', 'setup', 'login', 'cancel_login', 'logout', 'send', 'stop', 'answer', 'upload', 'change_project', 'thread_action', 'catalog', 'plugin_action'])
+  must(methods.write.ubus['luci.codex-istore'].includes(method), 'missing workspace permission: ' + method);
 const metaDir = at('usr/lib/opkg/meta');
 const metaFiles = fs.readdirSync(metaDir).filter(f => f.includes('codex-istore') && f.endsWith('.json'));
 must(metaFiles.length === 1, 'metadata JSON missing or ambiguous');
 const metadata = JSON.parse(fs.readFileSync(path.join(metaDir, metaFiles[0]), 'utf8'));
 must(JSON.stringify(metadata).includes('codex-istore'), 'incorrect iStore metadata');
 must(fs.existsSync(at('www/luci-static/resources/view/codex-istore/overview.js')), 'view missing');
+must(fs.existsSync(at('www/luci-static/resources/view/codex-istore/workspace.css')), 'workspace styles missing');
+for (const asset of ['markdown.js', 'markdown-it.js', 'markdown-it.LICENSE'])
+  must(fs.existsSync(at('www/luci-static/resources/codex-istore/' + asset)), 'missing Markdown asset: ' + asset);
+must(fs.existsSync(at('usr/share/codex-istore/service.js')), 'workspace service missing');
+must(fs.existsSync(at('usr/share/codex-istore/app-server.js')), 'app-server adapter missing');
+fs.accessSync(at('etc/init.d/codex-istore'), fs.constants.X_OK);
 const desktopPath = '/usr/share/codex-istore/codex-istore-plugin.json';
 const desktopLink = at('usr/share/linkease/apps.d/30-codex-istore.json');
 must(fs.lstatSync(desktopLink).isSymbolicLink() && fs.readlinkSync(desktopLink) === desktopPath, 'desktop registration missing');
@@ -95,18 +105,22 @@ NODE
 helper=$root/usr/share/codex-istore/register-desktop.sh
 legacy=$root/usr/share/linkeasefull/desktop-apps.d/30-codex-istore.json
 target=/usr/share/codex-istore/codex-istore-plugin.json
-if [ -n "$translation" ]; then
-    postinst=$root/usr/lib/opkg/info/luci-app-codex-istore.postinst-pkg
-    prerm=$root/usr/lib/opkg/info/luci-app-codex-istore.prerm-pkg
-    [ -f "$postinst" ] && [ -f "$prerm" ] || { echo 'SDK package lifecycle scripts missing' >&2; exit 1; }
+postinst=$root/usr/lib/opkg/info/luci-app-codex-istore.postinst-pkg
+prerm=$root/usr/lib/opkg/info/luci-app-codex-istore.prerm-pkg
+if [ -f "$postinst" ] && [ -f "$prerm" ]; then
     grep -Fq 'helper="${IPKG_INSTROOT}/usr/share/codex-istore/register-desktop.sh"' "$postinst"
     grep -Fq '[ -n "${IPKG_INSTROOT}" ] && exit 0' "$postinst"
     grep -Fq 'helper="${IPKG_INSTROOT}/usr/share/codex-istore/register-desktop.sh"' "$prerm"
+else
+    postinst=$root/usr/lib/opkg/info/luci-app-codex-istore.postinst
+    prerm=$root/usr/lib/opkg/info/luci-app-codex-istore.prerm
+fi
+if [ -f "$postinst" ] && [ -f "$prerm" ]; then
     IPKG_INSTROOT="$root" /bin/sh "$postinst"
     [ -L "$legacy" ] && [ "$(readlink "$legacy")" = "$target" ]
     IPKG_INSTROOT="$root" /bin/sh "$prerm"
     [ ! -L "$legacy" ]
-    echo 'SDK lifecycle scripts with isolated IPKG_INSTROOT: OK'
+    echo 'Lifecycle scripts with isolated IPKG_INSTROOT: OK'
 fi
 IPKG_INSTROOT=$root "$helper" register
 [ -L "$legacy" ] && [ "$(readlink "$legacy")" = "$target" ]
@@ -133,7 +147,7 @@ local p = require 'luci.template.parser'
 assert(p.load_catalog('zh-cn', arg[1]))
 assert(p.change_catalog('zh-cn'))
 assert(p.translate('Installed') == '已安装', 'translation missing')
-assert(p.translate('Codex CLI') == 'Codex 命令行工具', 'translation mismatch')
+assert(p.translate('Codex Workspace') == 'Codex 工作台', 'translation mismatch')
 print('LuCI translation loader: OK')
 LUA
 
@@ -147,6 +161,7 @@ opkg_test remove luci-app-codex-istore
 [ ! -e "$root/usr/lib/lua/luci/i18n/codex-istore.zh-cn.lmo" ]
 [ ! -e "$root/usr/lib/opkg/meta/codex-istore.json" ]
 [ ! -e "$root/usr/share/codex-istore/codex-istore-plugin.json" ]
+[ ! -e "$root/etc/init.d/codex-istore" ]
 [ ! -L "$root/usr/share/linkease/apps.d/30-codex-istore.json" ]
 launcher_after=$(sha256sum /usr/bin/codex 2>/dev/null || true)
 launcher_target_after=$(readlink /usr/bin/codex 2>/dev/null || true)

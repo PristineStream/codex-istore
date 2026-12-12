@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "codex-istore",
-  "name": "Codex CLI",
+  "name": "Codex",
   "icon": "logo.png",
   "staticRoot": "/usr/share/codex-istore/www",
   "desktop": {

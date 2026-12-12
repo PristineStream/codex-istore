@@ -1,10 +1,8 @@
 # Design context
 
-## Product and audience
-A LuCI administration page for router owners who install Codex CLI on mounted storage and use it through SSH. Its job is to show installation status and explain the next steps without presenting a remote command console.
+Codex Workspace runs inside the iStoreOS desktop's LuCI container and at the standalone LuCI service route. Its primary flows are first-run setup and working in an existing conversation.
 
-## Visual direction
-Use the host LuCI theme and its native view, `cbi-map`, `cbi-section`, and button styles. Typography, colors, focus indicators, scrolling, and responsive layout belong to the active theme; this package introduces no duplicate design tokens or global CSS. The distinctive element is a short, ordered SSH setup path beneath the actual installation status.
-
-## Content and accessibility
-Use concise, translatable source strings and a Simplified Chinese catalog. Use semantic headings, a real button, ordered instructions and a polite status announcement. Code examples must stay selectable and must not imply that installation status is an account login check. Avoid additional animation and preserve host theme behavior.
+- Setup presents the current action in a single panel. A suitable data disk is preselected automatically. The account step displays the official device code and sign-in link when available.
+- The conversation view puts the scrollable transcript and composer in separate layout rows. In a wide window, recent conversations use a sidebar. The composer keeps the access mode and available action beside the task input. Initial examples fill the composer for editing.
+- Keep CSS scoped to the workspace. Use system fonts, local assets, and light and dark palettes. App heading styles override Argon's heading panels and the app uses its own layout containers for both title rows. At narrow widths, use a conversation selector above the transcript. Size the conversation view to the iStore host window when it has room for the composer.
+- Preserve draft text through polling. Status and errors use accessible announcements. Codex output is rendered as text. Setup and conversation labels use the LuCI translation catalog.

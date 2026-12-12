@@ -4,56 +4,647 @@ msgstr ""
 "Language: zh_Hans\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "Codex CLI"
-msgstr "Codex 命令行工具"
+msgid "Codex Workspace"
+msgstr "Codex 工作台"
 
-msgid "Could not check the installation. Check access to the router and try again."
-msgstr "无法检查安装状态。请检查与路由器的连接，然后重试。"
+msgid "Could not reach the workspace service. Try refreshing."
+msgstr "无法连接工作台服务，请刷新重试。"
+
+msgid "Opening the workspace requires LuCI administrator access."
+msgstr "打开工作台需要 LuCI 管理员权限。"
+
+msgid "Choose a writable data drive with enough free space."
+msgstr "请选择空间充足且可写入的数据盘。"
+
+msgid "Codex is unavailable. Reopen the workspace and try again."
+msgstr "Codex 暂时不可用，请重新打开工作台再试。"
+
+msgid "Codex is already working on a task."
+msgstr "Codex 正在处理另一项任务。"
+
+msgid "Sign in to ChatGPT to send a task."
+msgstr "请登录 ChatGPT 后发送任务。"
+
+msgid "Check the task text or selection and try again."
+msgstr "请检查任务内容或当前选项，然后重试。"
+
+msgid "This task could not finish. Check your connection and ChatGPT access, then try again."
+msgstr "任务未完成，请检查网络和 ChatGPT 使用权限后重试。"
+
+msgid "Could not stop the task. Try again."
+msgstr "未能停止任务，请重试。"
+
+msgid "Could not load conversation history. Retrying…"
+msgstr "无法加载对话记录，正在重试…"
+
+msgid "ChatGPT sign-in failed or expired. Enable device code authorization in ChatGPT, then try again."
+msgstr "ChatGPT 登录失败或已过期。请在 ChatGPT 中开启设备码授权后重试。"
+
+msgid "Could not sign out. Try again."
+msgstr "未能退出登录，请重试。"
+
+msgid "Downloading Codex…"
+msgstr "正在下载 Codex…"
+
+msgid "Verifying the download…"
+msgstr "正在校验下载文件…"
+
+msgid "Installing to the data drive…"
+msgstr "正在安装到数据盘…"
+
+msgid "Preparing the workspace…"
+msgstr "正在准备工作台…"
+
+msgid "Codex is working…"
+msgstr "Codex 正在处理任务…"
+
+msgid "Codex is responding…"
+msgstr "Codex 正在回复…"
+
+msgid "Running a workspace command…"
+msgstr "正在工作区内运行命令…"
+
+msgid "Updating workspace files…"
+msgstr "正在更新工作区文件…"
+
+msgid "Explore the project"
+msgstr "了解项目结构"
+
+msgid "Summarize the workspace and explain how the project is organized."
+msgstr "请概述工作区内容，并说明项目的目录结构。"
+
+msgid "Review recent changes"
+msgstr "审查近期改动"
+
+msgid "Review the current changes in this workspace and list the most important issues."
+msgstr "请审查这个工作区的当前改动，列出最重要的问题。"
+
+msgid "Plan a test"
+msgstr "拟定测试计划"
+
+msgid "Suggest a small test plan for this project and explain what each test would cover."
+msgstr "请为这个项目拟定一份简短的测试计划，并说明各项测试的覆盖范围。"
+
+msgid "Codex workspace"
+msgstr "Codex 工作台"
+
+msgid "ChatGPT connected"
+msgstr "已连接 ChatGPT"
+
+msgid "Offline"
+msgstr "连接中断"
+
+msgid "Sign-in required"
+msgstr "等待登录"
+
+msgid "Runtime installed"
+msgstr "运行程序已安装"
+
+msgid "Setup required"
+msgstr "待配置"
+
+msgid "Sign out"
+msgstr "退出登录"
+
+msgid "Sign out of ChatGPT on this router?"
+msgstr "确定要退出这台路由器上的 ChatGPT 账号吗？"
+
+msgid "Workspace unavailable"
+msgstr "工作台暂不可用"
+
+msgid "Unsupported device"
+msgstr "设备不受支持"
+
+msgid "This build requires iStoreOS 24.10 on x86_64."
+msgstr "此安装包适用于 x86_64 架构的 iStoreOS 24.10。"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Prepare the workspace"
+msgstr "准备工作台"
+
+msgid "Set up Codex"
+msgstr "配置 Codex"
+
+msgid "The installed runtime is reused for this workspace."
+msgstr "工作台会复用已安装的运行程序。"
+
+msgid "Install the Codex runtime to a mounted data drive and connect your ChatGPT account."
+msgstr "将 Codex 安装到已挂载的数据盘，再连接你的 ChatGPT 账号。"
+
+msgid "Checking the workspace sandbox…"
+msgstr "正在检查工作区沙箱…"
+
+msgid "The workspace folders are unavailable. Check the data drive and service account."
+msgstr "工作区目录不可用，请检查数据盘和服务账号。"
+
+msgid "The device could not start the Codex sandbox. Check user namespace support."
+msgstr "设备无法启动 Codex 沙箱，请检查是否支持非特权用户命名空间。"
+
+msgid "Could not start Codex. Check the data drive and try again."
+msgstr "无法启动 Codex，请检查数据盘并重试。"
+
+msgid "Retry workspace"
+msgstr "重试启动"
+
+msgid "The previously selected drive is unavailable. Reconnect it or choose a drive to continue."
+msgstr "原数据盘不可用。请重新连接原盘，或选择一个数据盘继续。"
+
+msgid "Installation failed. Check the drive and internet connection, then retry."
+msgstr "安装失败，请检查数据盘和网络后重试。"
+
+msgid "Automatic"
+msgstr "自动选择"
+
+msgid "Choose a data drive"
+msgstr "请选择数据盘"
+
+msgid "Retry setup"
+msgstr "重试配置"
+
+msgid "Set up in one click"
+msgstr "一键配置"
+
+msgid "Data drive"
+msgstr "数据盘"
+
+msgid "Mount a writable data drive with at least 2 GiB free."
+msgstr "请挂载一个至少有 2 GiB 可用空间的可写数据盘。"
+
+msgid "Refresh drives"
+msgstr "刷新数据盘"
+
+msgid "Connect ChatGPT"
+msgstr "连接 ChatGPT"
+
+msgid "Enable device code authorization in ChatGPT security settings, then sign in from this browser."
+msgstr "请先在 ChatGPT 安全设置中开启设备码授权，再从浏览器登录。"
+
+msgid "One-time device code"
+msgstr "一次性设备码"
+
+msgid "Enter this code on the OpenAI page. Keep it private."
+msgstr "请在 OpenAI 页面输入此设备码，并妥善保管。"
+
+msgid "Open ChatGPT sign-in"
+msgstr "打开 ChatGPT 登录页"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Get a device code"
+msgstr "获取设备码"
+
+msgid "Requesting a device code…"
+msgstr "正在获取设备码…"
+
+msgid "Updating sign-in…"
+msgstr "正在更新登录状态…"
+
+msgid "Setup progress"
+msgstr "配置进度"
+
+msgid "Codex runtime"
+msgstr "Codex 运行程序"
 
 msgid "Installed"
 msgstr "已安装"
 
-msgid "Not installed"
-msgstr "未安装"
+msgid "Stored on your data drive"
+msgstr "安装到数据盘"
 
-msgid "Installation unavailable. Check that its storage is mounted."
-msgstr "无法访问已安装的程序。请检查存储设备是否已挂载。"
+msgid "ChatGPT account"
+msgstr "ChatGPT 账号"
 
-msgid "This device is not supported by this package."
-msgstr "此软件包不支持此设备。"
+msgid "Sign in with a device code"
+msgstr "通过设备码登录"
 
-msgid "Version"
-msgstr "版本"
+msgid "Workspace"
+msgstr "工作台"
 
-msgid "Platform"
-msgstr "平台"
+msgid "Open your first conversation"
+msgstr "开启第一段对话"
 
-msgid "Checking installation…"
-msgstr "正在检查安装状态…"
+msgid "+ New conversation"
+msgstr "+ 新建对话"
 
-msgid "Refresh status"
-msgstr "刷新状态"
+msgid "Conversation messages"
+msgstr "对话消息"
 
-msgid "Install and use Codex CLI from an SSH session. This page does not install software or manage sign-in."
-msgstr "通过 SSH 会话安装和使用 Codex 命令行工具。本页面不会运行安装命令或管理登录。"
+msgid "Describe a task for Codex…"
+msgstr "描述你希望 Codex 完成的任务…"
 
-msgid "Installation status"
-msgstr "安装状态"
+msgid "Task for Codex"
+msgstr "Codex 任务"
 
-msgid "Get started over SSH"
-msgstr "通过 SSH 开始使用"
+msgid "Read only"
+msgstr "只读"
 
-msgid "As root, install to a mounted storage volume. Replace <volume> with the volume name:"
-msgstr "以 root 身份安装到已挂载的存储设备。请将 <volume> 替换为存储卷名称："
+msgid "Allow workspace edits"
+msgstr "允许编辑工作区"
 
-msgid "As the non-root account that will use Codex, sign in with the official device flow:"
-msgstr "使用运行 Codex 的非 root 账号，通过官方设备登录流程登录："
+msgid "Send"
+msgstr "发送"
 
-msgid "Follow the instructions shown in SSH. Device-code authentication must be enabled for your ChatGPT account or workspace. Never share the code."
-msgstr "请按照 SSH 中显示的步骤操作。您的 ChatGPT 账号或工作区需要启用设备码登录。请勿与他人分享设备码。"
+msgid "Stop task"
+msgstr "停止任务"
 
-msgid "In the same non-root account, change to your project directory and start Codex:"
-msgstr "使用同一个非 root 账号，进入项目目录后启动 Codex："
+msgid "Access"
+msgstr "权限"
 
-msgid "Installation status does not indicate whether you are signed in."
-msgstr "安装状态不代表登录状态。"
+msgid "Conversations"
+msgstr "对话列表"
+
+msgid "Recent conversations"
+msgstr "最近对话"
+
+msgid "This task is too long. Shorten it and send again."
+msgstr "任务内容过长，请缩短后重新发送。"
+
+msgid "New conversation"
+msgstr "新对话"
+
+msgid "Untitled conversation"
+msgstr "未命名对话"
+
+msgid "Your conversations will appear here."
+msgstr "已创建的对话会显示在这里。"
+
+msgid "You"
+msgstr "你"
+
+msgid "Loading conversation…"
+msgstr "正在加载对话…"
+
+msgid "No messages yet."
+msgstr "暂无消息。"
+
+msgid "What are you working on?"
+msgstr "今天想做什么？"
+
+msgid "Ask Codex to explore files, review code, or help with a change in this workspace."
+msgstr "在工作区里浏览文件、审查代码，或让 Codex 协助修改。"
+
+msgid "Stopping the task…"
+msgstr "正在停止任务…"
+
+msgid "Task stopped."
+msgstr "任务已停止。"
+
+msgid "Enter the code on the OpenAI page. This workspace opens automatically after you sign in."
+msgstr "在 OpenAI 页面输入设备码。登录完成后，工作台会自动打开。"
+
+msgid "Minimal"
+msgstr "最低"
+
+msgid "Low"
+msgstr "低"
+
+msgid "Medium"
+msgstr "中"
+
+msgid "High"
+msgstr "高"
+
+msgid "Extra high"
+msgstr "极高"
+
+msgid "Maximum"
+msgstr "最高"
+
+msgid "Ultra"
+msgstr "超高"
+
+msgid "None"
+msgstr "无"
+
+msgid "This model or reasoning level is unavailable. Select another option."
+msgstr "此模型或推理级别不可用，请重新选择。"
+
+msgid "The image could not be uploaded. Try again or choose another image."
+msgstr "图片上传失败，请重试或更换图片。"
+
+msgid "Choose a model that supports images."
+msgstr "请选择支持图片的模型。"
+
+msgid "The router is holding other uploads. Wait a moment and try again."
+msgstr "路由器正在处理其他上传，请稍后重试。"
+
+msgid "Connection interrupted. Retrying…"
+msgstr "连接暂时中断，正在重试…"
+
+msgid "Retry now"
+msgstr "立即重试"
+
+msgid "Add image"
+msgstr "添加图片"
+
+msgid "Image attachments"
+msgstr "图片附件"
+
+msgid "Model"
+msgstr "模型"
+
+msgid "Reasoning level"
+msgstr "推理级别"
+
+msgid "Loading models…"
+msgstr "正在读取模型…"
+
+msgid "Codex default"
+msgstr "Codex 默认"
+
+msgid "Add up to 3 PNG, JPEG, or WebP images, each no larger than 3 MiB."
+msgstr "最多添加 3 张 PNG、JPEG 或 WebP 图片，每张不超过 3 MiB。"
+
+msgid "Remove image"
+msgstr "移除图片"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Uploading image…"
+msgstr "正在上传图片…"
+
+msgid "Enter an accessible project directory on a data drive, such as /mnt/sata2-4/my-project."
+msgstr "请输入数据盘上服务账号可访问的项目目录，例如 /mnt/sata2-4/my-project。"
+
+msgid "This directory is read only for the Codex service account."
+msgstr "Codex 服务账号对这个目录只有读取权限。"
+
+msgid "The working directory changed. Check the path before retrying."
+msgstr "工作目录已变更，请核对当前路径后重试。"
+
+msgid "Codex could not confirm deletion. Check the conversation list before retrying."
+msgstr "Codex 未能确认删除，请先检查最近对话再重试。"
+
+msgid "Could not load the Codex catalog. Try again."
+msgstr "无法加载 Codex 目录，请重试。"
+
+msgid "Codex could not change this plugin. Reload the list and try again."
+msgstr "Codex 未能更新插件，请重新打开插件列表后重试。"
+
+msgid "Could not add this project marketplace. Check its .agents/plugins/marketplace.json file."
+msgstr "无法添加项目插件市场，请检查 .agents/plugins/marketplace.json。"
+
+msgid "Codex could not complete this command."
+msgstr "Codex 无法完成此指令。"
+
+msgid "Reviewing uncommitted changes…"
+msgstr "正在审查未提交的改动…"
+
+msgid "Compacting the conversation…"
+msgstr "正在压缩对话上下文…"
+
+msgid "Start a conversation"
+msgstr "新建对话"
+
+msgid "Change working directory"
+msgstr "切换工作目录"
+
+msgid "Choose a model"
+msgstr "选择模型"
+
+msgid "Choose a reasoning level"
+msgstr "选择推理级别"
+
+msgid "Show workspace status"
+msgstr "查看工作区状态"
+
+msgid "Browse native skills"
+msgstr "浏览原生技能"
+
+msgid "Browse Codex plugins"
+msgstr "浏览 Codex 插件"
+
+msgid "Browse connected apps"
+msgstr "浏览已连接的应用"
+
+msgid "List MCP servers"
+msgstr "查看 MCP 服务器"
+
+msgid "Rename this conversation"
+msgstr "重命名当前对话"
+
+msgid "Fork this conversation"
+msgstr "从当前对话创建分支"
+
+msgid "Archive this conversation"
+msgstr "归档当前对话"
+
+msgid "Permanently delete this conversation"
+msgstr "永久删除当前对话"
+
+msgid "Review uncommitted changes"
+msgstr "审查未提交的改动"
+
+msgid "Compact the conversation"
+msgstr "压缩对话上下文"
+
+msgid "Reasoning summary"
+msgstr "推理摘要"
+
+msgid "Shell command"
+msgstr "Shell 命令"
+
+msgid "File changes"
+msgstr "文件变更"
+
+msgid "Tool call"
+msgstr "工具调用"
+
+msgid "Plan"
+msgstr "计划"
+
+msgid "Web search"
+msgstr "网页搜索"
+
+msgid "Subagent activity"
+msgstr "子代理活动"
+
+msgid "Running"
+msgstr "进行中"
+
+msgid "Completed"
+msgstr "已完成"
+
+msgid "Failed"
+msgstr "失败"
+
+msgid "Declined"
+msgstr "已拒绝"
+
+msgid "Interrupted"
+msgstr "已中断"
+
+msgid "Change directory"
+msgstr "更改目录"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Codex commands"
+msgstr "Codex 指令"
+
+msgid "/ Commands"
+msgstr "/ 指令"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Absolute path on the router"
+msgstr "路由器上的绝对路径"
+
+msgid "This directory applies to future turns. Clear the path to return to the default workspace."
+msgstr "此目录用于后续任务。清空路径并保存即可恢复默认目录。"
+
+msgid "Permanently delete this conversation and its Codex records? Related subagent conversations will also be deleted."
+msgstr "永久删除此对话及其 Codex 记录？关联的子代理对话也将删除。"
+
+msgid "Conversation name"
+msgstr "对话名称"
+
+msgid "Select a conversation first."
+msgstr "请先选择一段对话。"
+
+msgid "Workspace edits available"
+msgstr "可以允许编辑工作区"
+
+msgid "Skills and apps"
+msgstr "技能与应用"
+
+msgid "Loading from Codex…"
+msgstr "正在从 Codex 加载…"
+
+msgid "Tools"
+msgstr "工具数"
+
+msgid "Enabled"
+msgstr "已启用"
+
+msgid "Disabled"
+msgstr "已停用"
+
+msgid "Available in the Codex catalog"
+msgstr "可在 Codex 中查看"
+
+msgid "Install"
+msgstr "安装"
+
+msgid "Disable"
+msgstr "停用"
+
+msgid "Enable"
+msgstr "启用"
+
+msgid "Uninstall"
+msgstr "卸载"
+
+msgid "Add this project marketplace"
+msgstr "添加当前项目的插件市场"
+
+msgid "Codex could not load part of this catalog."
+msgstr "Codex 未能加载部分条目。"
+
+msgid "No entries available."
+msgstr "暂无可用条目。"
+
+msgid "Uninstall this Codex plugin?"
+msgstr "卸载此 Codex 插件？"
+
+msgid "Add the plugin marketplace in this working directory?"
+msgstr "添加当前工作目录中的插件市场？"
+
+msgid "Enable the code and tools supplied by this plugin? Only continue if you trust its publisher."
+msgstr "启用此插件提供的代码和工具？请确认你信任其发布者。"
+
+msgid "This plugin needs an account connection before its apps can be used."
+msgstr "此插件的应用需要先连接相应账户。"
+
+msgid "No matching skills or apps."
+msgstr "没有匹配的技能或应用。"
+
+msgid "Reasoning and activity"
+msgstr "推理与活动"
+
+msgid "Could not open the requested directory. Restored the previous workspace."
+msgstr "无法打开所选目录，已恢复之前的工作区。"
+
+msgid "Saved directory unavailable. Using the default workspace."
+msgstr "保存的目录不可用，当前使用默认工作区。"
+
+msgid "Toggle plan mode"
+msgstr "切换计划模式"
+
+msgid "Plan mode"
+msgstr "计划模式"
+
+msgid "Codex still uses this history in a fork. Delete the fork first, including archived forks in /archived."
+msgstr "仍有分支引用这段对话，请先删除分支。如分支已归档，可在 /archived 找到它。"
+
+msgid "Browse archived conversations"
+msgstr "查看已归档的对话"
+
+msgid "Restore"
+msgstr "恢复"
+
+msgid "No matching Codex commands."
+msgstr "没有匹配的 Codex 指令。"
+
+msgid "Conversation ID"
+msgstr "对话 ID"
+
+msgid "This command does not take an argument. Choose its options in the workspace."
+msgstr "此指令不接受行内参数。请使用工作台中的选项。"
+
+msgid "Unknown Codex command. Type / to see available commands."
+msgstr "无法识别此 Codex 指令。输入 / 查看可用指令。"
+
+msgid "Open a Git repository that the Codex service account can access before running /review."
+msgstr "运行 /review 前，请切换到 Codex 服务账号可访问的 Git 仓库。"
+
+msgid "Context compacted"
+msgstr "已压缩上下文"
+
+msgid "Actions for %s"
+msgstr "%s的操作"
+
+msgid "Show history"
+msgstr "显示历史"
+
+msgid "Hide history"
+msgstr "隐藏历史"
+
+msgid "Image"
+msgstr "图片"
+
+msgid "Codex has already moved past this question."
+msgstr "这个问题已结束。"
+
+msgid "Choose or enter an answer for each question."
+msgstr "请为每个问题选择或填写答案。"
+
+msgid "Your own answer"
+msgstr "填写其他答案"
+
+msgid "Your answer"
+msgstr "你的答案"
+
+msgid "Other"
+msgstr "其他"
+
+msgid "Send answers"
+msgstr "提交答案"
+
+msgid "Codex asks for your input"
+msgstr "Codex 有问题需要你回答"
+
+msgid "Waiting for your answer…"
+msgstr "等待你回答…"
+
+msgid "The PNG file is damaged. Remove it and choose another image."
+msgstr "PNG 文件已损坏，请移除后重新选择图片。"

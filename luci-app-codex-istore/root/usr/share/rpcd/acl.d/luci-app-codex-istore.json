@@ -1,9 +1,14 @@
 {
   "luci-app-codex-istore": {
-    "description": "Read Codex CLI installation status",
+    "description": "Access the Codex workspace",
     "read": {
       "ubus": {
         "luci.codex-istore": [ "status" ]
+      }
+    },
+    "write": {
+      "ubus": {
+        "luci.codex-istore": [ "workspace", "setup", "login", "cancel_login", "logout", "send", "stop", "answer", "upload", "change_project", "thread_action", "catalog", "plugin_action" ]
       }
     }
   }
