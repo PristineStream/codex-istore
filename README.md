@@ -4,7 +4,7 @@
 
 ## 安装和首次使用
 
-1. 在 iStore 的手动安装页面导入 `codex-istore_0.3.6-1_x86_64.run`。本版本以 iStoreOS 24.10.8（x86_64、musl、opkg）为目标，主包通过 opkg 依赖 Node.js 和 Git。
+1. 本版本支持 iStoreOS 24.10.8 和 25.12.6（x86_64、musl）。24.10 使用 IPK，也可以在 iStore 手动安装页面导入 `codex-istore_0.3.6-1_x86_64.run`。25.12 使用 APK，主包内含工作台专用的 Node.js 运行时。
 2. 打开 **Codex**，点击 **一键配置**。工作台默认选用可写、可执行且空间充足的挂载盘。也可以手动选择。首次下载建议预留至少 2 GiB。
 3. 在 ChatGPT 的安全设置开启设备码授权。工作台显示设备码后，打开登录页并输入该码。授权完成后，工作台自动进入对话页。受管理账号可能需要工作区管理员开启设备码。 [OpenAI 设备码登录文档](https://learn.chatgpt.com/docs/auth#login-on-headless-devices)
 4. 登录后即可发送任务。默认以 **只读**方式运行。需要修改项目文件时，在发送前切换到 **允许编辑工作区**。
@@ -38,7 +38,8 @@ codex-istore run
 - `luci-app-codex-istore/` 包含 LuCI 页面、工作台服务和 CLI 安装入口。
 - `app-meta-codex-istore/` 提供 iStore 元数据。
 - `scripts/build-ipk.sh` 在 iStoreOS 本机构建主包、独立简体中文包和元包。
-- `scripts/build-run.sh` 将主包、元包和独立语言包（如有）组合成 iStore 手动安装文件。
+- `scripts/build-run.sh` 将 IPK 组合成适用于 24.10 的 iStore 手动安装文件。
+- 使用 OpenWrt 25.12 x86/64 SDK 构建 APK。主包只打包 [Node.js 官方发布](https://nodejs.org/en/blog/release/v22.24.0)中的 x64 musl 可执行文件及许可证，并在构建时校验 SHA-256。使用 `sh scripts/test-sdk-apks.sh <主包.apk> <中文包.apk> <元数据包.apk>` 验证产物。
 
 ```sh
 node --test scripts/test-workspace.cjs scripts/test-markdown.cjs
