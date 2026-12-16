@@ -1,0 +1,18 @@
+'use strict';
+
+import { list_origins, update_origin } from 'codex_istore.origins';
+
+// Only the dedicated LuCI administration ACL grants access to these methods.
+return {
+	'luci.codex-istore.origins': {
+		list: {
+			call: function() { return list_origins(); }
+		},
+		update: {
+			args: { operation: '', origin: '' },
+			call: function(request) {
+				return update_origin(request.args.operation, request.args.origin);
+			}
+		}
+	}
+};

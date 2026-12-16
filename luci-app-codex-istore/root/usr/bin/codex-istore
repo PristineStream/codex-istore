@@ -17,31 +17,24 @@ platform_ok() { [ "$(uname -s)" = Linux ] && [ "$(uname -m)" = x86_64 ] && [ -e 
 valid_volume() {
     case "$1" in /mnt/*) v=${1#/mnt/};; *) return 1;; esac
     case "$v" in ''|.|..|*[!a-zA-Z0-9_.-]*) return 1;; esac
-    [ ! -L "$1" ] && trusted_mnt && trusted_dir "$1" || return 1
+    trusted_path /mnt directory parent && trusted_path "$1" directory volume || return 1
     opts=$(awk -v path="$1" '$2 == path { options=$4; found=1 } END { if (!found) exit 1; print options }' /proc/mounts) || return 1
-    case ",$opts," in *,noexec,*) return 1;; esac
+    case ",$opts," in *,noexec,*|*,ro,*) return 1;; esac
     return 0
 }
-trusted_mnt() {
-    # iStoreOS commonly uses a root-owned sticky 1777 /mnt.
-    trusted_dir /mnt && return 0
-    [ -d /mnt ] && [ ! -L /mnt ] && [ "$(stat -c %u /mnt)" = 0 ] && [ "$(stat -c %a /mnt)" = 1777 ]
+# LuCI already supplies ucode-mod-fs. OpenWrt BusyBox may omit the stat applet.
+trusted_path() {
+    ucode -e '
+        import { lstat } from "fs";
+        const meta = lstat(ARGV[0]);
+        if (meta?.type != ARGV[1] || meta.uid != 0) exit(1);
+        if (ARGV[2] == "parent" && meta.mode == 0o1777) exit(0);
+        if (meta.mode & 0o022) exit(1);
+        if (ARGV[2] == "volume" && !(meta.mode & 0o001)) exit(1);
+    ' "$@"
 }
-# Root ownership and no group/other write on every path component we use.
-trusted_dir() {
-    [ -d "$1" ] && [ ! -L "$1" ] || return 1
-    [ "$(stat -c %u "$1")" = 0 ] || return 1
-    mode=$(stat -c %a "$1") || return 1
-    case "$mode" in *[!0-7]*|'') return 1;; esac
-    last=${mode#${mode%?}}; rem=${mode%?}; group=${rem#${rem%?}}
-    case "$group$last" in *[2367]*) return 1;; esac
-}
-trusted_file() {
-    [ -f "$1" ] && [ ! -L "$1" ] && [ "$(stat -c %u "$1")" = 0 ] || return 1
-    mode=$(stat -c %a "$1") || return 1
-    last=${mode#${mode%?}}; rem=${mode%?}; group=${rem#${rem%?}}
-    case "$group$last" in *[2367]*) return 1;; esac
-}
+trusted_dir() { trusted_path "$1" directory; }
+trusted_file() { trusted_path "$1" file; }
 usable_release() {
     trusted_dir "$ROOT" && trusted_dir "$ROOT/$RELEASE" && trusted_dir "$ROOT/$RELEASE/bin" && trusted_dir "$ROOT/$RELEASE/codex-path" && trusted_dir "$ROOT/$RELEASE/codex-resources" || return 1
     trusted_file "$ROOT/$RELEASE/.verified" && [ "$(cat "$ROOT/$RELEASE/.verified")" = "$SHA512" ] || return 1
@@ -71,10 +64,6 @@ volumes() {
     platform_ok || return 0
     awk '$2 ~ /^\/mnt\/[a-zA-Z0-9_.-]+$/ {print $2}' /proc/mounts | sort -u | while IFS= read -r volume; do
         valid_volume "$volume" || continue
-        case ",$opts," in *,ro,*) continue;; esac
-        # The service account must be able to traverse the data-volume root.
-        mode=$(stat -c %a "$volume") || continue
-        case "$mode" in *[1357]) ;; *) continue;; esac
         ROOT=$volume/$BASE_NAME
         if usable_release; then reuse=1; else reuse=0; fi
         printf '%s\t%s\n' "$volume" "$reuse"
@@ -87,7 +76,6 @@ install_runtime() {
     [ "$#" -eq 1 ] || error 'usage: codex-istore install /mnt/<volume>'
     volume=$1
     valid_volume "$volume" || error 'volume must be a root-owned, trusted, writable executable mount directly under /mnt'
-    case ",$opts," in *,ro,*) error 'installation volume is read-only';; esac
     if [ -e "$CONFIG" ] || [ -L "$CONFIG" ]; then trusted_file "$CONFIG" || error 'untrusted configuration'; fi
     exec 9>/var/lock/codex-istore-install
     flock -n 9 || error 'another installation is running'

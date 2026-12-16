@@ -22,9 +22,9 @@ work=$(mktemp -d "${TMPDIR:-/tmp}/codex-sdk-test.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 root=$work/root
-mkdir -p "$root/usr/lib/opkg/info" "$root/etc/opkg" "$root/var/lock" "$work/tmp" "$work/lists"
+mkdir -p "$root/usr/lib/opkg/info" "$root/etc/opkg" "$root/var/lock" "$root/tmp" "$work/tmp" "$work/lists"
 printf 'arch all 1\narch x86_64 100\n' > "$work/opkg.conf"
-for dependency in libc luci-base rpcd curl ca-bundle openssl-util tar node git; do
+for dependency in libc luci-base ucode-mod-socket ucode-mod-html rpcd curl ca-bundle openssl-util tar git script-utils; do
     printf 'Package: %s\nVersion: 9999\nArchitecture: all\nStatus: install ok installed\n\n' "$dependency" >> "$root/usr/lib/opkg/status"
     : > "$root/usr/lib/opkg/info/$dependency.list"
 done
@@ -64,7 +64,7 @@ if (process.argv[3]) {
 }
 must(/^Architecture:\s*x86_64\s*$/m.test(app), 'incorrect application architecture');
 must(/^Architecture:\s*all\s*$/m.test(meta), 'incorrect metadata architecture');
-for (const d of ['luci-base', 'rpcd', 'curl', 'ca-bundle', 'openssl-util', 'tar', 'node', 'git'])
+for (const d of ['luci-base', 'ucode-mod-socket', 'ucode-mod-html', 'rpcd', 'curl', 'ca-bundle', 'openssl-util', 'tar', 'git', 'script-utils'])
   must(new RegExp('^Depends:.*(?:^|[ ,])' + d + '(?:[ ,(]|$)', 'm').test(app), 'missing dependency: ' + d);
 must(/^Depends:.*\bluci-app-codex-istore\b/m.test(meta), 'missing metadata dependency');
 const menu = JSON.parse(fs.readFileSync(at('usr/share/luci/menu.d/luci-app-codex-istore.json'), 'utf8'));
@@ -73,27 +73,39 @@ must(item && item.action && item.action.path === 'codex-istore/overview', 'incor
 const acl = JSON.parse(fs.readFileSync(at('usr/share/rpcd/acl.d/luci-app-codex-istore.json'), 'utf8'));
 must(acl['luci-app-codex-istore'], 'missing ACL');
 const methods = acl['luci-app-codex-istore'];
+must(!fs.existsSync(at('etc/codex-istore-origins')), 'packaged device-specific domains');
+must(fs.existsSync(at('usr/share/ucode/codex_istore/origins.uc')), 'missing domain validation');
+must(fs.existsSync(at('usr/share/rpcd/ucode/codex-istore')), 'missing domain management');
+const admin = acl['luci-app-codex-istore-origins'];
+must(admin.read.ubus['luci.codex-istore.origins'].join(',') === 'list', 'incorrect domain read grant');
+must(admin.write.ubus['luci.codex-istore.origins'].join(',') === 'update', 'incorrect domain write grant');
+must(!methods.write.ubus['luci.codex-istore.origins'], 'workspace access grants domain editing');
 must(methods.read.ubus['luci.codex-istore'].join(',') === 'status', 'unexpected read access');
-for (const method of ['workspace', 'setup', 'login', 'cancel_login', 'logout', 'send', 'stop', 'answer', 'upload', 'change_project', 'thread_action', 'catalog', 'plugin_action'])
+for (const method of ['workspace', 'setup', 'login', 'cancel_login', 'logout', 'send', 'stop', 'answer', 'upload', 'change_project', 'thread_action', 'catalog', 'plugin_action', 'desktop', 'automation', 'project_tools'])
   must(methods.write.ubus['luci.codex-istore'].includes(method), 'missing workspace permission: ' + method);
 const metaDir = at('usr/lib/opkg/meta');
 const metaFiles = fs.readdirSync(metaDir).filter(f => f.includes('codex-istore') && f.endsWith('.json'));
 must(metaFiles.length === 1, 'metadata JSON missing or ambiguous');
 const metadata = JSON.parse(fs.readFileSync(path.join(metaDir, metaFiles[0]), 'utf8'));
-must(JSON.stringify(metadata).includes('codex-istore'), 'incorrect iStore metadata');
+must(metadata.name === 'codex-istore' && metadata.title === 'Codex工作台', 'incorrect iStore metadata');
 must(fs.existsSync(at('www/luci-static/resources/view/codex-istore/overview.js')), 'view missing');
-must(fs.existsSync(at('www/luci-static/resources/view/codex-istore/workspace.css')), 'workspace styles missing');
-for (const asset of ['markdown.js', 'markdown-it.js', 'markdown-it.LICENSE'])
-  must(fs.existsSync(at('www/luci-static/resources/codex-istore/' + asset)), 'missing Markdown asset: ' + asset);
-must(fs.existsSync(at('usr/share/codex-istore/service.js')), 'workspace service missing');
-must(fs.existsSync(at('usr/share/codex-istore/app-server.js')), 'app-server adapter missing');
+for (const file of ['main.css','main.js']) must(fs.existsSync(at('www/codex-istore/' + file)), 'web asset missing: ' + file);
+for (const file of ['codex-istore-web','index.html'])
+  must(fs.existsSync(at('usr/share/codex-istore/' + file)), 'service asset missing: ' + file);
+fs.accessSync(at('usr/share/codex-istore/codex-istore-web'), fs.constants.X_OK);
+must(menu['admin/services/codex-istore/web'].action.function === 'web', 'missing web route');
+must(menu['admin/services/codex-istore/api'].action.function === 'api', 'missing api route');
+for(const file of ['service.js','app-server.js','node','automations.js','project-tools.js','attachments.js'])
+  must(!fs.existsSync(at('usr/share/codex-istore/'+file)), 'legacy Node adapter found');
+must(!/\bnode\b/.test(fs.readFileSync(at('etc/init.d/codex-istore'),'utf8')), 'init still requires Node.js');
 fs.accessSync(at('etc/init.d/codex-istore'), fs.constants.X_OK);
+must(fs.readFileSync(at('etc/init.d/codex-istore'),'utf8').includes('procd_set_param file /usr/share/codex-istore/codex-istore-web'), 'upgrades must reload the executable');
 const desktopPath = '/usr/share/codex-istore/codex-istore-plugin.json';
 const desktopLink = at('usr/share/linkease/apps.d/30-codex-istore.json');
 must(fs.lstatSync(desktopLink).isSymbolicLink() && fs.readlinkSync(desktopLink) === desktopPath, 'desktop registration missing');
 const desktop = JSON.parse(fs.readFileSync(at(desktopPath), 'utf8'));
 must(desktop.id === 'codex-istore' && desktop.desktop.mode === 'builtin' && desktop.desktop.component === 'LuciContainer', 'invalid desktop manifest');
-must(desktop.desktop.props.initialPath === '/cgi-bin/luci/admin/services/codex-istore' && desktop.standalone.url === '/cgi-bin/luci/admin/services/codex-istore', 'invalid desktop route');
+must(desktop.desktop.props.initialPath === '/cgi-bin/luci/admin/services/codex-istore' && desktop.standalone.url === '/cgi-bin/luci/admin/services/codex-istore/web' && desktop.name === 'Codex工作台', 'invalid desktop route');
 must(fs.readFileSync(at('usr/share/codex-istore/www/logo.png')).subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex')), 'desktop icon missing or invalid');
 const cli = fs.readFileSync(at('usr/bin/codex-istore'), 'utf8');
 must(cli.includes('VERSION=0.166.0'), 'unexpected pinned version');
@@ -147,7 +159,7 @@ local p = require 'luci.template.parser'
 assert(p.load_catalog('zh-cn', arg[1]))
 assert(p.change_catalog('zh-cn'))
 assert(p.translate('Installed') == '已安装', 'translation missing')
-assert(p.translate('Codex Workspace') == 'Codex 工作台', 'translation mismatch')
+assert(p.translate('Codex Workspace') == 'Codex工作台', 'translation mismatch')
 print('LuCI translation loader: OK')
 LUA
 

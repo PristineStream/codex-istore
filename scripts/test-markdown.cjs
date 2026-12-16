@@ -1,12 +1,9 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
 const { test } = require('node:test');
 
-const resources = path.join(__dirname, '../luci-app-codex-istore/htdocs/luci-static/resources');
-const baseclass = { extend: value => value };
+const loadWeb = require('./web-fixture.cjs');
 const element = tag => ({
     tag,
     attrs: {},
@@ -24,9 +21,7 @@ const text = root => root.text ?? root.children.map(text).join('');
 const find = (root, tag) => all(root).filter(node => node.tag === tag);
 
 function renderer() {
-    const source = file => fs.readFileSync(path.join(resources, 'codex-istore', file), 'utf8');
-    const parser = new Function('baseclass', source('markdown-it.js'))(baseclass);
-    return new Function('baseclass', 'parser', 'document', '_', source('markdown.js'))(baseclass, parser, document, value => value);
+    return loadWeb('markdown', { document });
 }
 
 test('model Markdown renders headings, inline formatting, nested lists and aligned tables', () => {

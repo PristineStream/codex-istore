@@ -4,5 +4,16 @@
     "order": 90,
     "action": { "type": "view", "path": "codex-istore/overview" },
     "depends": { "acl": [ "luci-app-codex-istore" ] }
+  },
+  "admin/services/codex-istore/web": {
+    "action": { "type": "function", "module": "luci.controller.codex_istore", "function": "web" },
+    "firstchild_ineligible": true,
+    "depends": { "acl": [ "luci-app-codex-istore" ] }
+  },
+  "admin/services/codex-istore/api": {
+    "action": { "type": "function", "module": "luci.controller.codex_istore", "function": "api" },
+    "auth": { "methods": [ "cookie:sysauth_https", "cookie:sysauth_http" ] },
+    "firstchild_ineligible": true,
+    "depends": { "acl": [ "luci-app-codex-istore" ] }
   }
 }

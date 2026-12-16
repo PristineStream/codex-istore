@@ -1,4 +1,13 @@
 {
+  "luci-app-codex-istore-host": {
+    "description": "Permit LuCI root to enable an isolated host session",
+    "write": { "ubus": { "luci.codex-istore": [ "host_access" ] } }
+  },
+  "luci-app-codex-istore-origins": {
+    "description": "Manage trusted HTTPS origins for Codex workspace",
+    "read": { "ubus": { "luci.codex-istore.origins": [ "list" ] } },
+    "write": { "ubus": { "luci.codex-istore.origins": [ "update" ] } }
+  },
   "luci-app-codex-istore": {
     "description": "Access the Codex workspace",
     "read": {
@@ -8,7 +17,7 @@
     },
     "write": {
       "ubus": {
-        "luci.codex-istore": [ "workspace", "setup", "login", "cancel_login", "logout", "send", "stop", "answer", "upload", "change_project", "thread_action", "catalog", "plugin_action" ]
+        "luci.codex-istore": [ "workspace", "setup", "login", "cancel_login", "logout", "send", "stop", "answer", "upload", "change_project", "thread_action", "catalog", "plugin_action", "desktop", "project_tools", "automation" ]
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "codex-istore",
-  "name": "Codex",
+  "name": "Codex工作台",
   "icon": "logo.png",
   "staticRoot": "/usr/share/codex-istore/www",
   "desktop": {
@@ -18,11 +18,11 @@
     }
   },
   "standalone": {
-    "url": "/cgi-bin/luci/admin/services/codex-istore"
+    "url": "/cgi-bin/luci/admin/services/codex-istore/web"
   },
   "window": {
-    "width": 980,
-    "height": 700,
+    "width": 640,
+    "height": 420,
     "singleton": true
   },
   "capabilities": ["openwrt", "luci"],

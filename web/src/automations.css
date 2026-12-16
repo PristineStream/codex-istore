@@ -1,0 +1,91 @@
+.cx-app .cx-auto-root {
+	container: cx-automations / inline-size;
+	min-width: 0;
+	color: var(--cx-text);
+	overflow-wrap: anywhere;
+}
+.cx-app .cx-auto-root[aria-busy=true] { cursor: progress; }
+.cx-app .cx-auto-root[aria-busy=true] button { opacity: .55; pointer-events: none; }
+.cx-app .cx-auto-body,
+.cx-app .cx-auto-text,
+.cx-app .cx-auto-field,
+.cx-app .cx-auto-empty {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-content: start;
+	gap: 5px;
+	min-width: 0;
+}
+.cx-app .cx-auto-body { gap: 12px; padding: 2px; }
+.cx-app .cx-auto-toolbar,
+.cx-app .cx-auto-buttons,
+.cx-app .cx-auto-schedule,
+.cx-app .cx-auto-entry,
+.cx-app .cx-auto-header,
+.cx-app .cx-auto-access {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+	min-width: 0;
+}
+.cx-app .cx-auto-toolbar, .cx-app .cx-auto-entry, .cx-app .cx-auto-header { justify-content: space-between; }
+.cx-app .cx-auto-buttons { justify-content: flex-end; }
+.cx-app .cx-auto-root .cx-button { gap: 5px; }
+.cx-app .cx-auto-root .cx-auto-note,
+.cx-app .cx-auto-root .cx-auto-error {
+	margin: 0;
+	color: var(--cx-muted);
+	font-size: 13px;
+	line-height: 1.5;
+	font-weight: 400;
+}
+.cx-app .cx-auto-root .cx-auto-error { color: var(--cx-danger); margin-block-start: 8px; }
+.cx-app .cx-auto-error:empty { display: none; }
+.cx-app .cx-auto-header { padding: 10px 12px; border-radius: 9px; background: var(--cx-subtle); }
+.cx-app .cx-auto-entry { padding: 15px 0; border-bottom: 1px solid var(--cx-line); gap: 12px; }
+.cx-app .cx-auto-entry:last-child { border-bottom: 0; }
+.cx-app .cx-auto-text { flex: 1 1 230px; }
+.cx-app .cx-auto-unread::before {
+	content: '';
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	margin-inline-end: 7px;
+	border-radius: 50%;
+	background: var(--cx-accent);
+	vertical-align: .12em;
+}
+.cx-app .cx-auto-empty { padding: 30px 4px; gap: 10px; justify-items: center; text-align: center; }
+.cx-app .cx-auto-empty > .cx-icon { width: 28px; height: 28px; color: var(--cx-muted); }
+.cx-app .cx-auto-empty .cx-auto-buttons { justify-content: center; margin-top: 6px; }
+.cx-app .cx-auto-schedule { align-items: end; gap: 12px; }
+.cx-app .cx-auto-field { flex: 1 1 135px; font-size: 13px; color: var(--cx-muted); }
+.cx-app .cx-auto-field input,
+.cx-app .cx-auto-field select,
+.cx-app .cx-auto-field textarea {
+	display: block;
+	width: 100%;
+	min-width: 0;
+	min-height: 38px;
+	max-width: 100%;
+	margin: 0;
+	padding: 8px 10px;
+	background-color: var(--cx-bg);
+	border: 1px solid var(--cx-line);
+	border-radius: 8px;
+	color: var(--cx-text);
+	font: 400 14px/1.45 system-ui, sans-serif;
+	box-shadow: none;
+}
+.cx-app .cx-auto-field select { padding-inline-end: 24px; }
+.cx-app .cx-auto-field textarea { height: auto; min-height: 100px; resize: vertical; }
+.cx-app .cx-auto-access { gap: 9px; cursor: pointer; }
+.cx-app .cx-auto-access input { margin: 0; width: 16px; height: 16px; accent-color: var(--cx-accent); }
+.cx-app .cx-auto-root :focus-visible { outline: 2px solid var(--cx-accent); outline-offset: 2px; }
+@container cx-automations (max-width: 480px) {
+	.cx-app .cx-auto-entry { align-items: start; }
+	.cx-app .cx-auto-buttons { justify-content: start; gap: 2px; }
+	.cx-app .cx-auto-root .cx-button { min-height: 42px; min-width: 42px; }
+	.cx-app .cx-auto-field input, .cx-app .cx-auto-field select, .cx-app .cx-auto-field textarea { font-size: 16px; }
+}

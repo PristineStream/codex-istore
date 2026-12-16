@@ -1,8 +1,7 @@
-'use strict';
-'require baseclass';
-'require codex-istore.markdown-it as parser';
+import { _ } from './ui';
+import markdownIt from './markdown-it.cjs';
 
-var md = parser.create({ html: false, linkify: false });
+var md = markdownIt({ html: false, linkify: false });
 var tags = new Set([
 	'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'ul', 'ol', 'li',
 	'table', 'thead', 'tbody', 'tr', 'th', 'td', 'a', 'em', 'strong', 's', 'hr', 'br'
@@ -68,10 +67,8 @@ function renderTokens(tokens, root) {
 	}
 }
 
-return baseclass.extend({
-	render: function(text) {
+export function render(text: string) {
 		var output = document.createDocumentFragment();
 		renderTokens(md.parse(text, {}), output);
 		return output;
 	}
-});

@@ -1,52 +1,135 @@
-# Codex 工作台 for iStoreOS
+# Codex工作台 for iStoreOS
 
-在 iStoreOS 桌面或 LuCI 的「服务 → Codex 工作台」中配置 Codex、连接 ChatGPT、发送任务、查看回复或停止任务。安装程序沿用 Codex CLI 0.166.0，对 npm 官方发布包校验 SHA-512 后安装到数据盘。
+在 iStoreOS 上使用 Codex 的社区工作台。0.6.0 采用独立 TypeScript 网页和本地 Rust 服务，直接通过标准输入输出连接 Codex CLI 0.166.0 的 App Server。路由器运行时无需 Node.js。工作台使用 iStoreOS 的 Web 服务和 LuCI 登录，不需要 Docker 或新增对外端口。
 
-## 安装和首次使用
+![同时运行两条任务，使用示例数据](docs/previews/parallel.png)
 
-1. 本版本支持 iStoreOS 24.10.8 和 25.12.6（x86_64、musl）。24.10 使用 IPK，也可以在 iStore 手动安装页面导入 `codex-istore_0.3.6-1_x86_64.run`。25.12 使用 APK，主包内含工作台专用的 Node.js 运行时。
-2. 打开 **Codex**，点击 **一键配置**。工作台默认选用可写、可执行且空间充足的挂载盘。也可以手动选择。首次下载建议预留至少 2 GiB。
-3. 在 ChatGPT 的安全设置开启设备码授权。工作台显示设备码后，打开登录页并输入该码。授权完成后，工作台自动进入对话页。受管理账号可能需要工作区管理员开启设备码。 [OpenAI 设备码登录文档](https://learn.chatgpt.com/docs/auth#login-on-headless-devices)
-4. 登录后即可发送任务。默认以 **只读**方式运行。需要修改项目文件时，在发送前切换到 **允许编辑工作区**。
-   输入框按 **Enter** 发送，按 **Shift+Enter** 换行。输入法选字时，Enter 只确认输入。
-   可在输入区选择模型和其支持的推理级别。通过「添加图片」选择文件，或在输入框粘贴截图，每条任务最多 3 张 PNG、JPEG 或 WebP 图片，每张最多 3 MiB。
-   Codex 的回复和历史记录会渲染 Markdown，包括标题、列表、表格、引用、代码和链接。回复中的外部图片会显示为可打开的链接。
-   Codex 在执行中需要确认信息时，当前对话会显示问题和选项。提交答案后它会继续同一轮任务，等待期间也可以停止任务。
+其他界面预览使用同一套示例数据，包括[分栏工作台](docs/previews/split.png)、[交互式终端](docs/previews/terminal.png)、[新对话](docs/previews/workspace.png)、[历史对话](docs/previews/conversation.png)、[深色外观](docs/previews/dark.png)和[手机布局](docs/previews/mobile.png)。
 
-## 工作区和升级
+## 打开工作台
 
-页面会显示项目目录的实际路径。点击 **更改目录** 或输入 `/project`，可选择数据盘上 `codex-istore` 服务账号可访问的项目绝对路径，例如 `/mnt/sata2-4/my-project`。清空路径可回到默认目录 `/mnt/<数据盘>/codex-istore-runtime/gui/workspace`。只有目录本身会被挂载进沙箱。服务账号只有读取权限时，工作台会禁用编辑模式。管理员共用目录设置，切换后生效于后续任务。
+1. 在桌面或 LuCI 的「服务 → Codex工作台」点击「打开 Codex工作台」。也可以直接收藏路由器上的 `/cgi-bin/luci/admin/services/codex-istore/web`。从已有的管理地址打开，首次使用需登录有工作台写权限的 LuCI 管理员账号。
+2. 首次配置选择数据盘，预留至少 2 GiB。安装器会验证官方 npm 发布包的 SHA-512。已安装的运行时会自动复用。
+3. 在 ChatGPT 安全设置中开启设备码授权，按提示完成[设备登录](https://learn.chatgpt.com/docs/auth#login-on-headless-devices)。已登录旧版工作台的用户可继续使用同一份认证和数据。SSH CLI 保持独立。
+4. 点击侧栏「项目」旁的加号，浏览数据盘或输入项目的绝对路径，点击保存。默认项目在数据盘的 `codex-istore-runtime/gui/workspace`。恢复默认工作区时清空路径后保存。切换项目会改变所有工作台用户的当前目录。
 
-最近对话每一行的 **⋯** 菜单中都有 **删除**。也可以输入 `/delete` 删除当前对话。确认后由 Codex 永久删除该对话的原生记录和相应的子代理会话。如果另一个分支仍引用这段记录，请先删除该分支。顶部的 **隐藏历史** 和 **显示历史** 可切换会话栏，浏览器会记住该选择。`/archive` 将对话从最近列表移出并保留记录，`/archived` 可以恢复或删除已归档的对话。工作台可打开最近 25 段对话，按界面传输预算载入每段最近 8 轮的内容。展开消息内的 **推理与活动** 可查看模型提供的公开摘要、命令及工具调用、文件变更和子代理活动。
+### 目录和编辑权限
 
-输入 `/` 查看可执行的指令和已启用的技能。`/skills`（也可输入 `/skill`）列出当前目录的原生技能。输入 `$` 可选择技能和已连接应用。项目技能沿用 Codex 的 `.agents/skills` 目录及 `SKILL.md` 格式。`/review` 使用当前 Git 仓库。`/plugins` 显示本地目录和已安装的远端插件，支持添加当前项目的原生插件市场、安装、启用、停用和卸载。插件技能用 Codex 返回的 `$插件名:技能名` 格式。第三方应用授权、账号权益和桌面专用功能仍取决于相应的 Codex 客户端。 [Codex App Server 文档](https://learn.chatgpt.com/docs/app-server) · [Codex 插件文档](https://learn.chatgpt.com/docs/plugins)
+每台设备从本机挂载表中选择运行时数据盘。盘符可不同，挂载点需为 `/mnt` 的直接子目录，能读写、执行程序并支持 Linux 属主和权限。挂载点需由 root 持有，组和其他用户不能写入，服务账号应能通过该目录。默认工作区由本机 `codex-istore` 账号持有。迁移旧盘时若服务账号的数字 UID 或 GID 已变，工作台会拒绝接管原有私有数据。请先核实旧盘和账号归属。
 
-GUI 的项目空间、认证和会话数据使用数据盘上的独立目录。已授权使用工作台的 LuCI 管理员共用该 ChatGPT 登录和对话记录。
+打开页面和切换项目时，工作台默认选择「只读」。需要编辑时，先退出计划模式，再从输入框下方的权限菜单选择「允许编辑工作区」。如果该项不可用，请检查以下条件。
 
-从 0.1.x 升级时，工作台会检测并复用已验证的 CLI 运行程序。GUI 登录需要单独完成。原有 SSH 用法继续可用。
+- 在「项目 → + → 默认工作区 → 保存」可以返回内置工作区。此操作会切换项目，原目录的文件不会随之移动。
+- 使用自选目录时，服务账号需能进入各级父目录，并且对项目根目录有读取、进入和写入权限。实际写入还取决于目标文件和子目录的权限。管理员创建的 `root:root 0755` 目录通常只能浏览。若需授权，请只授权指定项目。修改权限或重新挂载后，在项目选择器中重新保存路径以复检。
+- 已有写入任务或可写终端时，结束占用后再操作。切换到编辑模式后重新打开终端。
 
-```sh
-codex-istore install /mnt/<数据盘>
-codex-istore run login --device-auth
-codex-istore run
+工作台在路由器的数据盘上执行项目任务。LuCI 负责登录和授权，项目命令在专用服务账号的沙箱中运行。允许编辑工作区不会授予路由器系统管理、浏览器所在电脑的控制权或项目命令的网络访问权限。各设备的 ChatGPT 登录、GitHub 仓库绑定、项目选择和远程域名均需在该设备上配置。
+
+### 完整本机控制
+
+0.6.0 起可在局域网或已配置的 HTTPS 代理入口管理安装工作台的 **iStoreOS 设备**。浏览器所在电脑不受控制。普通项目保持原来的权限，即使当前目录只读也能单独打开本机控制。
+
+1. 用 LuCI 的 `root` 账号登录，从输入框下方的权限菜单选择「完整本机控制」。升级后若没有该选项，先退出 LuCI 再登录。账号需同时有工作台权限和 `luci-app-codex-istore-host` 写权限。
+2. 在新标签页核对提示，点击「确认以 root 身份开启」。首次使用请在此页单独完成 ChatGPT 设备码登录。管理员的认证、配置、会话和上传保存在本机数据盘的 `codex-istore-runtime/gui/host/`，与普通项目和 SSH CLI 分开。
+3. 看到「完整本机控制 · root」后，可让 Codex 管理系统，或用 Ctrl/Cmd + J 打开终端。初始目录为 `/`。可先用 `id -u` 和 `pwd` 验证身份和路径。可写终端和模型任务互斥，向 Codex 发送任务前请关闭终端。使用 Git 时在终端进入相应仓库。管理页不运行工作台定时任务。
+4. 完成后点击「退出本机控制」。设备同时只允许一个管理会话。关闭或刷新页面会请求结束会话，失联约 90 秒或空闲 30 分钟后服务也会回收会话。令牌只保存在本页内存中。设备登录会保留，需要清除时在管理页设置中退出 ChatGPT。
+
+**开启后 Codex 和交互式终端以 root 运行，可直接执行命令，无需逐条批准。** 它们可以读写系统配置和凭据、访问网络、停止服务或修改防火墙。请勿让它们执行来源不明的指令。远程更改网络前请备份配置并预留本地恢复方式。退出会话无法撤销已完成的操作，也不会自动停止已独立启动的系统服务。
+
+## 普通项目的日常使用
+
+- 用新对话发起任务，Enter 发送，Shift+Enter 换行。可切换模型、推理级别和计划模式。在同一标签页切换对话时分别保留草稿。页面刷新后，未提交的草稿和图片不会保留。
+- 输入 `@` 搜索文件路径，输入 `/` 查看命令，输入 `$` 引用技能和已连接应用。图片支持选择、拖放和粘贴，每次最多 3 张 PNG、JPEG 或 WebP，每张至多 3 MiB。
+- 正在执行的普通对话可追加文字指令，等待提问时使用答案面板。点击停止可中断当前任务。活动记录包含 Codex 提供的公开摘要、工具和子代理活动。打开「新对话」或切换到另一条会话，可以同时运行最多 4 个模型任务。
+- 从侧栏搜索当前项目的历史或归档，支持正文检索和分页。每个会话可置顶、重命名、标记未读、分支、归档或删除。消息操作可以从某轮分支，或回退到该轮前。**回退会删除本轮及后续会话内容，不会撤销项目文件修改**。永久删除也会影响对应的原生子代理会话。
+- 顶部打开文件、更改或终端。宽度至少 1080 像素时支持左右分栏。文件支持搜索、预览、下载、创建和编辑。仅支持编辑最多 12 KiB 的 UTF-8 文本，预览约 24 KiB。Git 支持本地初始化、历史、差异、逐行评论、暂存、取消暂存、提交、创建和切换本地分支。带自定义过滤器、外部配置或关联工作树的仓库可能无法在 Git 面板操作。
+- 按 Ctrl/Cmd + J 打开交互式终端。可保留当前目录和环境变量、调整窗口，用 Ctrl+C 中断前台命令。默认只读。启用工作区编辑后重新打开终端可使用写权限。计划模式强制只读。
+- 自动化支持每小时、每天、工作日和每周执行，以路由器本地时间为准。任务绑定当前账号和项目，仅在该项目为当前项目并已登录时执行。关闭页面后服务仍可运行。忙碌时延迟，错过 10 分钟则跳过，运行超过 30 分钟会请求停止。每个账号和项目组合最多 16 条计划，收件箱保留最近 24 条执行索引。默认只读，启用定时编辑需单独确认。
+- Ctrl/Cmd + K 打开命令菜单，Ctrl/Cmd + / 查看快捷键。在设置中调整外观、字号和浏览器通知，查询用量或退出 ChatGPT。通知需要安全上下文和浏览器授权。置顶、已读、最近项目路径和外观保存在当前浏览器。
+
+## 普通项目同时处理多个任务
+
+运行中的会话显示在左侧「运行中的任务」中。点击会话查看进展，点击对应行的停止按钮可单独中断该会话。关闭网页不会停止已经提交的模型任务。等待用户回答的任务也占用一个名额。
+
+- 同一会话同时只接受一个任务。执行期间可以追加指令。其他会话可以继续读取和分析同一项目。
+- 同一项目只允许一个写入者。具有写权限的模型任务或终端尚未结束时，其他写操作需要等待。不同会话共享工作目录，读操作可能看到其他任务正在修改的文件。切换项目和退出登录前需结束运行中的任务。
+- 单个 LuCI 会话最多打开两个终端，服务合计最多四个。切换工具标签会保留终端，关闭工具面板将结束其进程。连接中断 90 秒、连续 30 分钟没有输入或运行满 8 小时后，服务会回收终端。终端位于项目沙箱内，无法用作路由器管理终端。
+- 定时任务沿用 0.4.0 的本地存储格式，按账号、工作区及目录身份区分。后台调度保留原有的空闲时运行策略。
+
+### 发布到 GitHub（可选）
+
+管理员可将项目绝对路径绑定到一个 GitHub.com 仓库。没有绑定时，本地 Git 和日常对话仍可使用。所有获授权的 LuCI 管理员共用该项目的发布权限。
+
+1. 在 GitHub 为目标仓库创建专用细粒度令牌。按需授予 [Pull requests 读取或写入权限](https://docs.github.com/en/rest/pulls/pulls) 和 [Contents 读取或写入权限](https://docs.github.com/en/rest/git/refs)。普通推送需要 Contents 写入，创建拉取请求需要 Pull requests 写入和 Contents 读取。组织策略和分支保护仍然生效。
+2. 使用路由器管理员终端在项目目录外创建 `/etc/codex-istore-github.json`，文件所有者为 root，权限为 `0600`。应使用独立的常规文件，拒绝软链接和硬链接。请直接在受保护的编辑器里填写令牌，勿将令牌粘贴到对话、项目终端、仓库配置或命令行。示例中的路径应与工作台显示的路径完全一致。
+
+```json
+{
+  "projects": {
+    "/mnt/data/my-project": {
+      "repository": "OWNER/REPOSITORY",
+      "base": "main",
+      "token": "REPLACE_WITH_A_DEDICATED_TOKEN"
+    }
+  }
+}
 ```
 
-工作台启动时会检查文件访问和网络隔离。运行程序需要 Linux 用户命名空间和随 CLI 打包的 bubblewrap。通过 `codex-istore status` 查看运行程序状态，通过 `logread -e codex-istore` 查看服务启动日志。卸载后数据盘上的运行程序、会话和项目文件会保留。
+3. 在「更改 → 远程仓库」查看未关闭的拉取请求。需要发布时，先启用工作区编辑权限，在本地提交，再核对仓库、分支和完整提交 ID 后确认推送。创建拉取请求前请先推送同名分支，填写目标分支、标题和描述，也可发布为草稿。超时后请在 GitHub 核对结果，避免重复发布。
 
-## 构建与提交
+仅支持 GitHub.com 的 HTTPS 连接，目标取自管理员配置，忽略项目中的远程 URL、钩子和凭证助手。仅支持完整的 SHA-1 仓库、常规英文或数字分支名（允许 `/`、`-`、`_`、`.`），单次推送包上限 12 MiB。可创建新分支或快进现有分支，不支持强推、浅克隆、关联工作树和 LFS 对象上传。工作台不会自动设置上游或刷新本地远程跟踪引用。模型和项目终端仍受网络隔离限制。停用时移除对应配置并在 GitHub 吊销令牌。
 
-- `luci-app-codex-istore/` 包含 LuCI 页面、工作台服务和 CLI 安装入口。
-- `app-meta-codex-istore/` 提供 iStore 元数据。
-- `scripts/build-ipk.sh` 在 iStoreOS 本机构建主包、独立简体中文包和元包。
-- `scripts/build-run.sh` 将 IPK 组合成适用于 24.10 的 iStore 手动安装文件。
-- 使用 OpenWrt 25.12 x86/64 SDK 构建 APK。主包只打包 [Node.js 官方发布](https://nodejs.org/en/blog/release/v22.24.0)中的 x64 musl 可执行文件及许可证，并在构建时校验 SHA-256。使用 `sh scripts/test-sdk-apks.sh <主包.apk> <中文包.apk> <元数据包.apk>` 验证产物。
 
-```sh
-node --test scripts/test-workspace.cjs scripts/test-markdown.cjs
-sh scripts/build-ipk.sh dist/v0.3.6
-sh scripts/build-run.sh dist/v0.3.6
-sh dist/v0.3.6/codex-istore_0.3.6-1_x86_64.run --check
-sh scripts/test-sdk-packages.sh dist/v0.3.6/luci-app-codex-istore_0.3.6-1_x86_64.ipk dist/v0.3.6/app-meta-codex-istore_0.3.6-1_all.ipk dist/v0.3.6/luci-i18n-codex-istore-zh-cn_0.3.6-1_all.ipk
+## 架构与边界
+
+```text
+TypeScript 网页与 xterm.js
+  → LuCI 同源 /web 与 /api（会话、ACL、Origin、CSRF）
+  → Rust 服务 /var/run/codex-istore-web/api.sock
+  → 普通项目的 Codex App Server（stdio，受限项目沙箱）
+  → 管理员确认后单独启动的 Codex App Server（stdio，root，本机完整访问）
 ```
 
-`--check` 只校验包内容。提交到 iStore 软件源时，使用与目标固件匹配的 OpenWrt SDK 构建主包和独立语言包。元数据配方及图标在 iStore 元数据仓库提交。 [iStore 软件包提交说明](https://github.com/istoreos/istore-repo#pr指南) · [iStore 元数据提交说明](https://github.com/istoreos/openwrt-app-meta#在线提交流程)
+procd 管理一个 Rust 服务。Rust 处理运行时检查、设备授权、会话和任务调度、文件操作、伪终端、图片与自动化。GitHub 操作通过独立的受限 Git 进程和指定域名的 HTTPS 请求完成。LuCI 保留登录、工作台入口和请求转发，rpcd 的兼容入口调用同一个 Rust 可执行文件。请勿将管理页面直接暴露给公网。
+
+普通项目的管理员共用工作台的 ChatGPT 账号、会话、项目和任务。工作台会验证专用服务账号、挂载、命令网络隔离和读写限制。普通项目命令不提供网络访问。使用 `codex-istore status` 检查 CLI，使用 `ubus call service list '{"name":"codex-istore"}'` 检查 web 实例。卸载保留数据盘上的认证、历史、计划和项目文件。
+
+本项目是本地实现。桌面系统控制、浏览器扩展、语音、云端并行任务、跨设备接管、独立工作树和其他 Git 托管服务尚未接入。部分服务端功能依赖 [App Server](https://learn.chatgpt.com/docs/app-server)、账号权益和插件授权。单次消息及活动受传输预算限制，超长内容可能截断。导出范围限于页面已加载的消息。
+
+## DDNSTO 和反向代理
+
+每台设备独立保存自己的域名。安装包不含任何用户的地址。内网直连或全程 HTTPS 通常无需额外设置。下面的步骤适用于 DDNSTO 或其他在外层接收 HTTPS、再通过 HTTP 连接路由器的代理。
+
+1. 先通过自己的域名确认可以登录这台设备的 LuCI。代理需保留原始 Host（包括非默认端口）、Origin 和登录 Cookie，并转发 LuCI、工作台和静态资源。插件不会创建公网映射、配置 DNS 或签发证书。
+2. 以管理员身份进入「服务 → Codex工作台 → 远程访问」。从目标 HTTPS 域名进入时，点「填入当前地址」。从内网进入时，输入 `https://router.example.com`、`https://router.example.com:8443` 或粘贴完整的工作台链接。仅添加自己管理的地址。
+3. 确认预览中的域名和端口，点「添加地址」，然后在该域名下打开工作台。若之前已看到来源校验失败，可在提示页点「远程访问」完成配置，再刷新原页面。无需重启。多个域名请逐个添加，弃用时点「移除」。
+
+域名管理使用独立的 LuCI 权限组 `luci-app-codex-istore-origins`。升级后若管理员页面提示权限不足，请重新登录 LuCI。工作台使用精确匹配，拒绝通配符，不能用转发头代替原始 Host 和 Origin。LuCI 登录、操作权限和 CSRF 校验继续生效。移除地址只撤销工作台对该地址的 HTTPS 转 HTTP 代理支持。若要停止公网访问，还需在代理中关闭映射。
+
+已使用 0.5.1 手动配置的地址会直接显示在列表中。配置仍保存在本机 `/etc/codex-istore-origins`，每行一个 HTTPS 来源，省略默认端口 443，不带路径或尾斜杠。文件须为 root 所有的独立普通文件，建议权限 `0600`，最大 4096 字节。
+
+## 安装包与构建
+
+面向 x86_64 musl。iStoreOS 25.12.6 使用 `dist/v0.6.0/apk/` 内的主包、中文包和元数据包。安装包依赖系统的 Git、curl 和 script-utils。24.10.8 使用 `dist/v0.6.0/codex-istore_0.6.0-1_x86_64.run` 或三件套 IPK。版本间不要混装。项目提供的是本地构建，公共 iStore 软件源发布另行进行。
+
+修改源码后，先在构建机安装 Node.js、npm 和带 x86_64 musl 目标的 Rust 工具链。构建产物会写入 LuCI 包目录，Node.js 和 npm 仅用于前端构建、翻译编译及测试。
+
+```sh
+rustup target add x86_64-unknown-linux-musl
+sh scripts/build-web.sh
+cargo test --locked --manifest-path crates/gateway/Cargo.toml
+node --test scripts/test-*.cjs
+```
+
+浏览器测试可用 CHROMIUM 指定 Chromium 路径。缺少 Chromium 或 LuCI ucode 环境时，相应集成测试会跳过。浏览器测试用模拟会话验证流程，不会向账号发送任务。Rust 测试使用本地进程模拟模型回复，通过回环 HTTP 和临时 Git 仓库验证发布流程。使用 root 在隔离的 Linux 构建容器中运行可覆盖权限和文件属主测试。生产构建使用与目标版本匹配的 OpenWrt SDK，分别编译 luci-app-codex-istore、独立中文包和 app-meta-codex-istore。元数据包依赖 iStore 的 meta.mk。使用以下命令检查构建产物。
+
+```sh
+d=dist/v0.6.0
+sh scripts/test-sdk-apks.sh "$d"/apk/luci-app*.apk "$d"/apk/luci-i18n*.apk "$d"/apk/app-meta*.apk
+sh scripts/build-ipk.sh "$d"
+sh scripts/build-run.sh "$d"
+sh "$d"/codex-istore_0.6.0-1_x86_64.run --check
+sh scripts/test-sdk-packages.sh "$d"/luci-app*.ipk "$d"/app-meta*.ipk "$d"/luci-i18n*.ipk
+```
+
+IPK 本机构建需要 iStore 的 ipkg-build，离线安装检查需要 opkg、Lua 和 LuCI 翻译加载器。提交公共软件源时参阅 [iStore 软件包提交说明](https://github.com/istoreos/istore-repo#pr指南)和 [iStore 元数据提交说明](https://github.com/istoreos/openwrt-app-meta#在线提交流程)。

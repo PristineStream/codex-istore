@@ -5,13 +5,22 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 msgid "Codex Workspace"
-msgstr "Codex 工作台"
+msgstr "Codex工作台"
 
 msgid "Could not reach the workspace service. Try refreshing."
 msgstr "无法连接工作台服务，请刷新重试。"
 
-msgid "Opening the workspace requires LuCI administrator access."
-msgstr "打开工作台需要 LuCI 管理员权限。"
+msgid "Your LuCI session is unavailable. Sign in to iStoreOS again."
+msgstr "LuCI 会话不可用，请重新登录 iStoreOS。"
+
+msgid "The request origin could not be verified. Check the remote domain and proxy settings."
+msgstr "无法验证请求来源，请核对工作台的远程访问域名和反向代理设置。"
+
+msgid "Your sign-in details have changed. Refresh the page and try again."
+msgstr "登录信息已更新，请刷新页面后重试。"
+
+msgid "Your LuCI account lacks permission for this action. Contact your iStoreOS administrator."
+msgstr "当前 LuCI 账号没有此操作权限，请联系 iStoreOS 管理员。"
 
 msgid "Choose a writable data drive with enough free space."
 msgstr "请选择空间充足且可写入的数据盘。"
@@ -86,7 +95,7 @@ msgid "Suggest a small test plan for this project and explain what each test wou
 msgstr "请为这个项目拟定一份简短的测试计划，并说明各项测试的覆盖范围。"
 
 msgid "Codex workspace"
-msgstr "Codex 工作台"
+msgstr "Codex工作台"
 
 msgid "ChatGPT connected"
 msgstr "已连接 ChatGPT"
@@ -367,8 +376,14 @@ msgstr "移除"
 msgid "Uploading image…"
 msgstr "正在上传图片…"
 
-msgid "Enter an accessible project directory on a data drive, such as /mnt/sata2-4/my-project."
-msgstr "请输入数据盘上服务账号可访问的项目目录，例如 /mnt/sata2-4/my-project。"
+msgid "Choose a project folder on a data drive that the Codex service account can access."
+msgstr "请选择数据盘上 Codex 服务账号可访问的项目目录。"
+
+msgid "Plan mode is read only. Turn it off before allowing edits."
+msgstr "计划模式下只能读取文件。要编辑，请先关闭计划模式。"
+
+msgid "Codex cannot write to this folder. Choose the default workspace or save this folder again after updating its permissions."
+msgstr "Codex 服务账号无法写入此目录。请选择默认工作区，或在调整权限后重新保存当前目录。"
 
 msgid "This directory is read only for the Codex service account."
 msgstr "Codex 服务账号对这个目录只有读取权限。"
@@ -648,3 +663,823 @@ msgstr "等待你回答…"
 
 msgid "The PNG file is damaged. Remove it and choose another image."
 msgstr "PNG 文件已损坏，请移除后重新选择图片。"
+
+msgid "Add to chat"
+msgstr "添加到对话"
+
+msgid "Access changed. Reopen project tools before continuing."
+msgstr "访问权限已更改，请重新打开项目工具。"
+
+msgid "Author email"
+msgstr "作者邮箱"
+
+msgid "Author name"
+msgstr "作者姓名"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Branches"
+msgstr "分支"
+
+msgid "Cannot open this path. Check permissions and avoid symbolic links."
+msgstr "无法打开此路径。请检查访问权限，不要使用符号链接。"
+
+msgid "Changes"
+msgstr "更改"
+
+msgid "Check the name, path or content and try again."
+msgstr "请检查名称、路径或内容后重试。"
+
+msgid "Clear output"
+msgstr "清空输出"
+
+msgid "Comment on line"
+msgstr "评论此行"
+
+msgid "Comment on this change"
+msgstr "评论这处更改"
+
+msgid "Commit locally"
+msgstr "提交到本地"
+
+msgid "Commit message"
+msgstr "提交说明"
+
+msgid "Commit staged changes"
+msgstr "提交已暂存的更改"
+
+msgid "Compare"
+msgstr "比较"
+
+msgid "Could not complete the project operation. Try refreshing."
+msgstr "无法完成项目操作，请刷新后重试。"
+
+msgid "Create and switch"
+msgstr "创建并切换"
+
+msgid "Current branch"
+msgstr "当前分支"
+
+msgid "Download patch"
+msgstr "下载补丁"
+
+msgid "Download"
+msgstr "下载"
+
+msgid "Each command starts in the project root with no network access and a 15-second timeout."
+msgstr "每条命令从项目根目录开始执行，无法访问网络，超时时间为 15 秒。"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Empty directory"
+msgstr "空目录"
+
+msgid "Enable workspace edits to make changes."
+msgstr "请先启用“允许编辑工作区”。"
+
+msgid "Exit code"
+msgstr "退出码"
+
+msgid "File content"
+msgstr "文件内容"
+
+msgid "File name"
+msgstr "文件名"
+
+msgid "Files larger than 12 KiB open in preview mode."
+msgstr "超过 12 KiB 的文件仅支持预览。"
+
+msgid "Files"
+msgstr "文件"
+
+msgid "Find files in project"
+msgstr "搜索项目文件"
+
+msgid "Git could not apply this change. Check the branch, permissions and working tree."
+msgstr "Git 未能应用更改，请检查分支、权限和工作区状态。"
+
+msgid "Git tools require a local repository without external filters, included config files or linked worktrees."
+msgstr "Git 工具仅支持不含外部过滤器、引用配置或关联工作树的本地仓库。"
+
+msgid "History"
+msgstr "历史"
+
+msgid "Initialize Git repository"
+msgstr "初始化 Git 仓库"
+
+msgid "New branch name"
+msgstr "新分支名称"
+
+msgid "New file"
+msgstr "新建文件"
+
+msgid "No commits yet"
+msgstr "暂无提交"
+
+msgid "No differences"
+msgstr "没有差异"
+
+msgid "No matching files"
+msgstr "没有匹配的文件"
+
+msgid "Only some changes are shown."
+msgstr "仅显示了部分更改。"
+
+msgid "Preview is only available for UTF-8 text files."
+msgstr "仅支持预览 UTF-8 文本文件。"
+
+msgid "Preview truncated."
+msgstr "预览内容已截断。"
+
+msgid "Project tools"
+msgstr "项目工具"
+
+msgid "Recent commits"
+msgstr "最近提交"
+
+msgid "Run a shell command"
+msgstr "输入 Shell 命令"
+
+msgid "Run"
+msgstr "运行"
+
+msgid "Search results"
+msgstr "搜索结果"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Showing a partial list. Narrow your search."
+msgstr "仅显示部分结果，请缩小搜索范围。"
+
+msgid "Sign in again to use project tools."
+msgstr "请重新登录后使用项目工具。"
+
+msgid "Stage"
+msgstr "暂存"
+
+msgid "Staged"
+msgstr "已暂存"
+
+msgid "Switch"
+msgstr "切换"
+
+msgid "Terminal"
+msgstr "终端"
+
+msgid "The command timed out. Refresh to check the current state."
+msgstr "命令已超时，请刷新查看当前状态。"
+
+msgid "The file or Git index has changed. Reload before saving."
+msgstr "文件或 Git 索引已更改，请重新加载后保存。"
+
+msgid "This project is not an accessible Git repository."
+msgstr "当前项目没有可访问的 Git 仓库。"
+
+msgid "UTF-8 · 12 KiB maximum"
+msgstr "UTF-8 · 最大 12 KiB"
+
+msgid "Unstage"
+msgstr "取消暂存"
+
+msgid "Unstaged"
+msgstr "未暂存"
+
+msgid "Wait for the current operation to finish."
+msgstr "请等待当前操作完成。"
+
+msgid "Working tree clean"
+msgstr "工作区没有未提交的更改"
+
+msgid "Working…"
+msgstr "正在处理…"
+
+msgid "Allow edits in this project"
+msgstr "允许编辑此项目"
+
+msgid "Allow this automation to edit the project without asking on every run?"
+msgstr "允许此自动化任务在每次运行时直接编辑项目，无需再次确认吗？"
+
+msgid "Automation name"
+msgstr "自动化任务名称"
+
+msgid "Automations"
+msgstr "自动化"
+
+msgid "Check the name, instructions and schedule."
+msgstr "请检查任务名称、指令和运行时间。"
+
+msgid "Choose a time."
+msgstr "请选择运行时间。"
+
+msgid "Could not read or save schedules on the data drive."
+msgstr "无法在数据盘上读取或保存自动化任务。"
+
+msgid "Could not verify the active ChatGPT account. Check your sign-in."
+msgstr "无法验证当前 ChatGPT 账号，请检查登录状态。"
+
+msgid "Daily change summary"
+msgstr "每日变更摘要"
+
+msgid "Daily"
+msgstr "每天"
+
+msgid "Day"
+msgstr "星期"
+
+msgid "Delete this automation? Existing conversations are kept."
+msgstr "删除此自动化任务吗？系统会保留已有对话。"
+
+msgid "Each run starts a new conversation, even when this page is closed."
+msgstr "每次运行都会开启新对话。关闭此页面后，任务仍会按时执行。"
+
+msgid "Edit automation"
+msgstr "编辑自动化任务"
+
+msgid "Enter a name up to 180 bytes long."
+msgstr "请输入任务名称，最多 180 字节。"
+
+msgid "Enter instructions up to 1536 bytes long."
+msgstr "请输入任务指令，最多 1536 字节。"
+
+msgid "Every hour, on the hour"
+msgstr "每小时整点"
+
+msgid "Friday"
+msgstr "星期五"
+
+msgid "Inbox"
+msgstr "收件箱"
+
+msgid "Instructions"
+msgstr "任务指令"
+
+msgid "Mark all as read"
+msgstr "全部标为已读"
+
+msgid "Monday test review"
+msgstr "周一测试审查"
+
+msgid "Monday"
+msgstr "星期一"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Needs your input"
+msgstr "等待你回答"
+
+msgid "New automation"
+msgstr "新建自动化任务"
+
+msgid "Next run"
+msgstr "下次运行"
+
+msgid "No runs yet"
+msgstr "暂无运行记录"
+
+msgid "Only runs while this project and account are active on the router. Runs use ChatGPT quota and stop after 30 minutes. Slots delayed by over 10 minutes are skipped."
+msgstr "仅在路由器上选中此项目并登录当前账号时运行。任务会消耗 ChatGPT 额度，运行 30 分钟后自动停止。延迟超过 10 分钟的任务将跳过本次运行。"
+
+msgid "Open conversation"
+msgstr "打开对话"
+
+msgid "Pause"
+msgstr "暂停"
+
+msgid "Paused"
+msgstr "已暂停"
+
+msgid "Remove from inbox"
+msgstr "移出收件箱"
+
+msgid "Repeat"
+msgstr "重复频率"
+
+msgid "Results from the latest 24 runs appear here."
+msgstr "这里会显示最近 24 次自动化任务的运行结果。"
+
+msgid "Resume"
+msgstr "恢复运行"
+
+msgid "Retry"
+msgstr "重试"
+
+msgid "Review recent commits and identify the most important missing tests."
+msgstr "请审查最近的提交，指出最需要补充的测试。"
+
+msgid "Router time"
+msgstr "路由器时间"
+
+msgid "Run now"
+msgstr "立即运行"
+
+msgid "Run this automation with edit access now?"
+msgstr "立即运行此自动化任务并允许编辑项目吗？"
+
+msgid "Saturday"
+msgstr "星期六"
+
+msgid "Schedule recurring work"
+msgstr "安排定期任务"
+
+msgid "Summarize the last 24 hours of Git activity and flag changes worth reviewing."
+msgstr "请总结过去 24 小时的 Git 活动，并标出值得审查的变更。"
+
+msgid "Sunday"
+msgstr "星期日"
+
+msgid "The schedule or account changed. Refresh before trying again."
+msgstr "任务或账号已变更，请刷新后重试。"
+
+msgid "This conversation is no longer available. It may have been archived or deleted."
+msgstr "此对话不可用，可能已被归档或删除。"
+
+msgid "This project already has 16 automations. Delete one to add another."
+msgstr "此项目已有 16 个自动化任务。请先删除一个再添加。"
+
+msgid "Thursday"
+msgstr "星期四"
+
+msgid "Timed out"
+msgstr "已超时"
+
+msgid "Tuesday"
+msgstr "星期二"
+
+msgid "Wednesday"
+msgstr "星期三"
+
+msgid "Weekdays"
+msgstr "周一至周五"
+
+msgid "Weekly"
+msgstr "每周"
+
+msgid "What should Codex do each time?"
+msgstr "Codex 每次运行时需要做什么？"
+
+msgid "bytes"
+msgstr "字节"
+
+msgid "Command menu"
+msgstr "命令菜单"
+
+msgid "Open project"
+msgstr "打开项目"
+
+msgid "Find in chat"
+msgstr "在对话中查找"
+
+msgid "Review changes"
+msgstr "查看更改"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Keyboard shortcuts"
+msgstr "键盘快捷键"
+
+msgid "Pin conversation"
+msgstr "置顶对话"
+
+msgid "Restore previous prompt"
+msgstr "恢复上一条输入"
+
+msgid "New line"
+msgstr "换行"
+
+msgid "Task notifications"
+msgstr "任务通知"
+
+msgid "Notifications require HTTPS and browser support."
+msgstr "通知需要 HTTPS 和浏览器支持。"
+
+msgid "Allow notifications in your browser settings."
+msgstr "请在浏览器设置中允许通知。"
+
+msgid "Project"
+msgstr "项目"
+
+msgid "Appearance"
+msgstr "外观"
+
+msgid "System"
+msgstr "跟随系统"
+
+msgid "Light"
+msgstr "浅色"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "Message size"
+msgstr "消息字号"
+
+msgid "Usage"
+msgstr "用量"
+
+msgid "Archived conversations"
+msgstr "已归档的对话"
+
+msgid "Skills"
+msgstr "技能"
+
+msgid "Connected apps"
+msgstr "已连接的应用"
+
+msgid "MCP servers"
+msgstr "MCP 服务器"
+
+msgid "Context used"
+msgstr "已使用上下文"
+
+msgid "Conversation tokens"
+msgstr "会话令牌数"
+
+msgid "Used"
+msgstr "已用"
+
+msgid "Resets"
+msgstr "重置时间"
+
+msgid "Credits"
+msgstr "点数"
+
+msgid "Lifetime tokens"
+msgstr "累计令牌数"
+
+msgid "Peak daily tokens"
+msgstr "单日最高令牌数"
+
+msgid "Current streak (days)"
+msgstr "连续使用天数"
+
+msgid "No usage data returned for this account."
+msgstr "此账号暂时没有可用的用量数据。"
+
+msgid "Search chats"
+msgstr "搜索对话"
+
+msgid "Load more"
+msgstr "加载更多"
+
+msgid "No results."
+msgstr "没有找到结果。"
+
+msgid "Now"
+msgstr "刚刚"
+
+msgid "Task ended."
+msgstr "任务已结束。"
+
+msgid "Pinned"
+msgstr "已置顶"
+
+msgid "Conversation actions"
+msgstr "对话操作"
+
+msgid "Unpin conversation"
+msgstr "取消置顶"
+
+msgid "Mark as read"
+msgstr "标为已读"
+
+msgid "Mark unread"
+msgstr "标为未读"
+
+msgid "Add context"
+msgstr "添加上下文"
+
+msgid "Copy"
+msgstr "复制"
+
+msgid "Reuse prompt"
+msgstr "重新编辑"
+
+msgid "Remove this turn and all later messages? This cannot be undone. Project files will stay unchanged."
+msgstr "删除本轮及以后的全部消息？这项操作无法撤销，项目文件会保留当前内容。"
+
+msgid "Fork after this turn"
+msgstr "从本轮创建分支对话"
+
+msgid "Revert conversation to before this turn"
+msgstr "将对话回退到本轮之前"
+
+msgid "This task no longer accepts guidance. Your text is still here."
+msgstr "当前任务无法接收追加指令，输入内容已保留。"
+
+msgid "Export loaded messages"
+msgstr "导出已加载的消息"
+
+msgid "This build requires iStoreOS 24.10 or 25.12 on x86_64."
+msgstr "此版本支持 x86_64 的 iStoreOS 24.10 和 25.12。"
+
+msgid "Sign in to iStoreOS"
+msgstr "登录 iStoreOS"
+
+msgid "Plugins"
+msgstr "插件"
+
+msgid "Projects"
+msgstr "项目"
+
+msgid "All conversations"
+msgstr "全部对话"
+
+msgid "Ask Codex anything. @ for files, / for commands"
+msgstr "向 Codex 提问，输入 @ 引用文件，输入 / 使用命令"
+
+msgid "Steer task"
+msgstr "追加指令"
+
+msgid "Jump to latest"
+msgstr "跳到最新消息"
+
+msgid "Forward"
+msgstr "前进"
+
+msgid "Load earlier messages"
+msgstr "加载更早的消息"
+
+msgid "Open Codex workspace"
+msgstr "打开 Codex工作台"
+
+msgid "Open the workspace in a new tab to chat, edit project files and review changes."
+msgstr "在新标签页中与 Codex 对话、编辑项目文件和查看更改。"
+
+msgid "The workspace uses your iStoreOS sign-in."
+msgstr "工作台沿用当前 iStoreOS 登录。"
+
+msgid "Split view"
+msgstr "分栏显示"
+
+msgid "Data drives"
+msgstr "数据盘"
+
+msgid "Default workspace"
+msgstr "默认工作区"
+
+msgid "Some folders are hidden. You can enter a path above."
+msgstr "这里只列出部分目录，也可在上方输入路径。"
+
+msgid "No accessible subfolders."
+msgstr "没有可访问的子目录。"
+
+msgid "Enter a project path above."
+msgstr "请在上方输入项目路径。"
+
+msgid "Go to running task"
+msgstr "回到正在执行的任务"
+
+msgid "Discard unsaved file changes?"
+msgstr "放弃尚未保存的文件修改吗？"
+
+msgid "Remote"
+msgstr "远程仓库"
+
+msgid "Opening terminal…"
+msgstr "正在打开终端…"
+
+msgid "Terminal session ended. Start a new terminal to continue."
+msgstr "终端会话已结束，请新建终端。"
+
+msgid "Stop terminal"
+msgstr "关闭终端"
+
+msgid "Sandboxed shell · Network off · F6 for toolbar"
+msgstr "沙箱终端 · 无网络访问 · 按 F6 切换到工具栏"
+
+msgid "Input too long. Paste smaller chunks."
+msgstr "输入过长，请分段粘贴。"
+
+msgid "Some terminal output was skipped."
+msgstr "终端输出过快，已跳过部分内容。"
+
+msgid "New terminal"
+msgstr "新建终端"
+
+msgid "Terminal stopped."
+msgstr "终端已关闭。"
+
+msgid "Close the writable terminal before starting another edit."
+msgstr "请先关闭可写终端，再开始其他编辑任务。"
+
+
+msgid "No GitHub repository is configured for this project. Ask an administrator to check /etc/codex-istore-github.json."
+msgstr "此项目尚未配置 GitHub 仓库。请让管理员检查路由器上的 /etc/codex-istore-github.json。"
+
+msgid "The commit, destination or confirmation changed. Refresh and review the branch again."
+msgstr "提交、推送目标或确认信息已变化。请刷新并重新核对分支。"
+
+msgid "GitHub denied access. Check the repository and token permissions on the router."
+msgstr "GitHub 拒绝了访问。请检查路由器上的仓库设置和令牌权限。"
+
+msgid "Use a complete local Git repository on a named branch with at least one commit."
+msgstr "请使用完整的本地 Git 仓库，切换到已有提交的分支。"
+
+msgid "The remote branch has changes this branch does not contain. Integrate them locally before pushing."
+msgstr "远端有本地分支尚未包含的变更。请先在本地合并，再推送。"
+
+msgid "The pack exceeds 12 MiB or the GitHub response is too large."
+msgstr "推送包超过 12 MiB，或 GitHub 响应过大。"
+
+msgid "GitHub rejected this pull request. Check the base branch, changes and existing requests."
+msgstr "GitHub 拒绝了此拉取请求。请检查目标分支、提交差异和已有的拉取请求。"
+
+msgid "Push rejected. Check branch protection and refresh the remote state."
+msgstr "推送被拒绝。请检查分支保护规则并刷新远端状态。"
+
+msgid "Could not confirm the GitHub response. Check GitHub before trying again."
+msgstr "无法确认 GitHub 的响应。请先在 GitHub 核对结果，再决定是否重试。"
+
+msgid "Unexpected response from GitHub. Check GitHub before trying again."
+msgstr "GitHub 响应异常。请先在 GitHub 核对结果，再决定是否重试。"
+
+msgid "GitHub timed out. Check the remote state before trying again."
+msgstr "连接 GitHub 超时。请先核对远端状态，再决定是否重试。"
+
+msgid "Push this exact branch tip to GitHub before opening a pull request."
+msgstr "请先将当前分支的最新提交推送到 GitHub，再创建拉取请求。"
+
+msgid "Check the base branch, title and description."
+msgstr "请检查目标分支、标题和描述。"
+
+msgid "Could not confirm the operation. Refresh and check GitHub before trying again."
+msgstr "无法确认操作结果。请先刷新并在 GitHub 核对结果，再决定是否重试。"
+
+msgid "GitHub"
+msgstr "GitHub"
+
+msgid "Open pull requests"
+msgstr "未关闭的拉取请求"
+
+msgid "New pull request"
+msgstr "新建拉取请求"
+
+msgid "Push branch"
+msgstr "推送分支"
+
+msgid "Push publishes the commit and its history. Uncommitted changes stay local."
+msgstr "推送会发布当前提交及其历史，未提交的更改会保留在本地。"
+
+msgid "Push this commit and its history to the same branch on GitHub?"
+msgstr "将此提交及其历史推送到 GitHub 上的同名分支吗？"
+
+msgid "Already up to date."
+msgstr "远端已是最新版本。"
+
+msgid "Branch pushed to GitHub."
+msgstr "分支已推送到 GitHub。"
+
+msgid "Draft"
+msgstr "草稿"
+
+msgid "Previous"
+msgstr "上一页"
+
+msgid "Next"
+msgstr "下一页"
+
+msgid "No open pull requests on this page."
+msgstr "本页没有未关闭的拉取请求。"
+
+msgid "Publish this draft pull request?"
+msgstr "在 GitHub 发布此拉取请求草稿吗？"
+
+msgid "Publish this pull request?"
+msgstr "在 GitHub 发布此拉取请求吗？"
+
+msgid "Pull request created."
+msgstr "拉取请求已创建。"
+
+msgid "Push the branch first. Creating a pull request will not push any commits."
+msgstr "请先推送分支。创建拉取请求时不会自动推送提交。"
+
+msgid "Base branch"
+msgstr "目标分支"
+
+msgid "Pull request title"
+msgstr "拉取请求标题"
+
+msgid "Description"
+msgstr "描述"
+
+msgid "Create as draft"
+msgstr "创建为草稿"
+
+msgid "Create pull request"
+msgstr "创建拉取请求"
+
+msgid "Running tasks"
+msgstr "运行中的任务"
+
+msgid "Stop task in %s"
+msgstr "停止「%s」中的任务"
+
+msgid "All four task slots are in use. Wait for a task to finish or stop one."
+msgstr "已有 4 个任务运行中。请等待任务完成，或先停止一个任务。"
+
+msgid "Another task or terminal can edit this project. Use read-only mode or finish that work first."
+msgstr "另一个任务或终端正在使用编辑权限。请切换到只读，或先结束该任务或终端。"
+
+msgid "Remote access"
+msgstr "远程访问"
+
+msgid "Add only addresses you control when an HTTPS proxy forwards to HTTP and preserves the Host header. This does not create a public mapping. LuCI sign-in is still required."
+msgstr "如果代理将 HTTPS 转发为 HTTP 并保留原始 Host 请求头，请在此添加你管理的访问地址。添加地址不会创建公网映射，访问工作台仍需登录 LuCI。"
+
+msgid "HTTPS address"
+msgstr "HTTPS 访问地址"
+
+msgid "Use current address"
+msgstr "填入当前地址"
+
+msgid "Add address"
+msgstr "添加地址"
+
+msgid "Address to add"
+msgstr "将添加"
+
+msgid "Already added"
+msgstr "已添加"
+
+msgid "Remove this remote address?"
+msgstr "要移除这个远程访问地址吗？"
+
+msgid "Loading remote settings…"
+msgstr "正在读取远程访问设置…"
+
+msgid "Saving remote settings…"
+msgstr "正在保存远程访问设置…"
+
+msgid "Address added. Reload the workspace."
+msgstr "已添加地址，请刷新工作台页面。"
+
+msgid "Address removed."
+msgstr "已移除地址。"
+
+msgid "Enter an HTTPS address or paste the full workspace link."
+msgstr "请输入 HTTPS 访问地址，或粘贴完整的工作台链接。"
+
+msgid "Could not read or save the address list. Check router storage and file permissions."
+msgstr "无法读取或保存地址列表，请检查路由器存储空间和配置文件权限。"
+
+msgid "The address list is full. Remove an unused address first."
+msgstr "地址列表已满，请先移除不用的地址。"
+
+msgid "Remote settings are unavailable. Check LuCI administrator access and the installed plugin version."
+msgstr "远程访问设置暂不可用，请检查 LuCI 管理员权限和插件版本。"
+
+msgid "Full host control"
+msgstr "完整本机控制"
+
+msgid "Confirm full host control in a new tab"
+msgstr "在新标签页中确认开启完整本机控制"
+
+msgid "Enable as root"
+msgstr "确认以 root 身份开启"
+
+msgid "Return to workspace"
+msgstr "返回普通工作台"
+
+msgid "Exit host control"
+msgstr "退出本机控制"
+
+msgid "Codex and the terminal will run as root from /. They can change system settings, networking and any files on this router. A mistake could interrupt access or cause data loss."
+msgstr "Codex 和终端将以 root 身份从根目录 / 运行，可修改这台路由器的系统配置、网络和任意文件。操作失误可能导致网络中断或数据丢失。"
+
+msgid "This tab uses a separate ChatGPT sign-in and history, saved on this router. Sign in with a device code the first time. Your regular project stays in its own tab."
+msgstr "本标签页使用独立的 ChatGPT 登录和对话历史，保存在这台路由器上。首次使用需要设备码登录。原项目仍可在普通工作台中使用。"
+
+msgid "The session ends after 90 seconds offline or 30 minutes without activity."
+msgstr "失联 90 秒或空闲 30 分钟后自动退出。"
+
+msgid "Preparing the host session…"
+msgstr "正在准备本机控制会话…"
+
+msgid "Only the LuCI root account can enable full host control."
+msgstr "仅 LuCI 的 root 账号可开启完整本机控制。"
+
+msgid "Another full host session is active. Exit it first or wait for it to expire."
+msgstr "已有本机控制会话，请先退出该会话或等待它自动结束。"
+
+msgid "Could not start full host control. Check the Codex service and data drive, then retry."
+msgstr "无法启动完整本机控制，请检查 Codex 服务和数据盘后重试。"
+
+msgid "Full host control expired. Confirm again to start a new session."
+msgstr "本机控制会话已过期，请重新确认开启。"
+
+msgid "Full host control ended. You are back in the regular workspace."
+msgstr "本机控制会话已结束，已返回普通工作台。"
+
+msgid "Sign out of the separate ChatGPT account and exit host control?"
+msgstr "要退出本机控制使用的独立 ChatGPT 账号，并结束本机控制吗？"
+
+msgid "This command is unavailable in full host control. Use the terminal for Git operations."
+msgstr "完整本机控制不支持此命令。需要使用 Git 时，请在终端进入仓库目录。"
+
+msgid "Local root shell · F6 for toolbar"
+msgstr "本机 root 终端 · 按 F6 进入工具栏"

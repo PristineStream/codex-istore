@@ -1,0 +1,20 @@
+[package]
+name = "codex-istore-web"
+version = "0.6.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+serde_json = "1"
+libc = "0.2"
+sha2 = "0.10"
+base64 = "0.22"
+crc32fast = "1"
+
+[profile.release]
+strip = true
+lto = true
+opt-level = "s"
+codegen-units = 1
+panic = "abort"

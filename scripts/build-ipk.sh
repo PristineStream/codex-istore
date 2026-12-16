@@ -22,12 +22,12 @@ command -v node >/dev/null 2>&1 || { echo "Node.js is required to compile LuCI t
 node "$PROJECT_DIR/scripts/compile-lmo.cjs" "$PROJECT_DIR/luci-app-codex-istore/po/zh_Hans/codex-istore.po" "$LANGUAGE/usr/lib/lua/luci/i18n/codex-istore.zh-cn.lmo"
 cat > "$APP/CONTROL/control" <<'CONTROL'
 Package: luci-app-codex-istore
-Version: 0.3.6-1
+Version: 0.6.0-1
 Architecture: x86_64
 Maintainer: PristineStream
 Section: luci
 Priority: optional
-Depends: luci-base, rpcd, curl, ca-bundle, openssl-util, tar, node, git
+Depends: luci-base, ucode-mod-socket, ucode-mod-html, rpcd, curl, ca-bundle, openssl-util, tar, git, script-utils
 License: Apache-2.0
 Description: Community LuCI workspace for Codex on iStoreOS
 Installed-Size: 0
@@ -58,28 +58,28 @@ PRERM
 chmod 755 "$APP/CONTROL/postinst" "$APP/CONTROL/prerm"
 cat > "$LANGUAGE/CONTROL/control" <<'CONTROL'
 Package: luci-i18n-codex-istore-zh-cn
-Version: 0.3.6-1
+Version: 0.6.0-1
 Architecture: all
 Maintainer: PristineStream
 Section: luci
 Priority: optional
-Depends: luci-app-codex-istore (>= 0.3.6)
+Depends: luci-app-codex-istore (>= 0.6.0)
 Description: Simplified Chinese translation for Codex Workspace
 Installed-Size: 0
 CONTROL
 cat > "$META/CONTROL/control" <<'CONTROL'
 Package: app-meta-codex-istore
-Version: 0.3.6-1
+Version: 0.6.0-1
 Architecture: all
 Maintainer: PristineStream
 Section: meta
 Priority: optional
-Depends: luci-app-codex-istore (>= 0.3.6), luci-i18n-codex-istore-zh-cn (>= 0.3.6)
+Depends: luci-app-codex-istore (>= 0.6.0), luci-i18n-codex-istore-zh-cn (>= 0.6.0)
 Description: iStore metadata for the Codex workspace
 Installed-Size: 0
 CONTROL
 cat > "$META/usr/lib/opkg/meta/codex-istore.json" <<'JSON'
-{"name":"codex-istore","title":"Codex 工作台（社区插件）","title_en":"Codex Workspace for iStoreOS (community plugin)","entry":"/cgi-bin/luci/admin/services/codex-istore","author":"PristineStream","website":"https://github.com/PristineStream/codex-istore","tutorial":"https://github.com/PristineStream/codex-istore/blob/main/README.md","version":"0.3.6","release":1,"arch":["x86_64"],"description":"在 iStoreOS 中一键配置并使用 Codex 工作台。","description_en":"Set up and use the Codex workspace in iStoreOS.","tags":["tool"],"depends":["luci-app-codex-istore","luci-i18n-codex-istore-zh-cn"]}
+{"name":"codex-istore","title":"Codex工作台","title_en":"Codex Workspace for iStoreOS (community plugin)","entry":"/cgi-bin/luci/admin/services/codex-istore","author":"PristineStream","website":"https://github.com/PristineStream/codex-istore","tutorial":"https://github.com/PristineStream/codex-istore/blob/main/README.md","version":"0.6.0","release":1,"arch":["x86_64"],"description":"在 iStoreOS 中一键配置并使用 Codex工作台。","description_en":"Set up and use the Codex workspace in iStoreOS.","tags":["tool"],"depends":["luci-app-codex-istore","luci-i18n-codex-istore-zh-cn"]}
 JSON
 cp "$PROJECT_DIR/app-meta-codex-istore/logo.png" "$META/www/luci-static/resources/app-icons/codex-istore.png"
 "$IPKG_BUILD" "$APP" "$OUT_DIR"

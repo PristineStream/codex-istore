@@ -1,0 +1,38 @@
+.cx-app .cx-remote,
+.cx-app .cx-remote-header,
+.cx-app .cx-remote-content,
+.cx-app .cx-remote-content label {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-width: 0;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	color: var(--cx-text);
+	font-size: 14px;
+	overflow-wrap: anywhere;
+}
+.cx-app .cx-remote-toolbar,
+.cx-app .cx-remote-actions,
+.cx-app .cx-remote-branch,
+.cx-app .cx-remote-content .cx-remote-draft {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+.cx-app .cx-remote-toolbar { justify-content: space-between; }
+.cx-app .cx-remote-header { padding: 12px; background: var(--cx-subtle); border-radius: 12px; }
+.cx-app .cx-remote-branch code { font-size: 13px; white-space: normal; }
+.cx-app .cx-remote a { color: var(--cx-accent); font-weight: 550; text-decoration: none; }
+.cx-app .cx-remote a:hover { text-decoration: underline; }
+.cx-app .cx-remote .cx-remote-message,
+.cx-app .cx-remote .cx-remote-note { margin: 0; color: var(--cx-muted); font-size: 13px; }
+.cx-app .cx-remote-message:empty, .cx-app .cx-remote-content:empty { display: none; }
+.cx-app .cx-remote .cx-remote-error { color: var(--cx-danger); }
+.cx-app .cx-remote-content input[type=text], .cx-app .cx-remote-content textarea { width: 100%; min-width: 0; }
+.cx-app .cx-remote-content textarea { min-height: 110px; resize: vertical; }
+.cx-app .cx-remote-draft input { margin: 0; accent-color: var(--cx-accent); }
+.cx-app .cx-remote-pull { padding: 8px 2px; border-bottom: 1px solid var(--cx-line); }
+.cx-app .cx-remote-pull .cx-remote-note { margin-top: 4px; }

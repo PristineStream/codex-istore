@@ -1,2 +1,4 @@
 /.sdk-work/
 /dist/
+/web/node_modules/
+/crates/gateway/target/
